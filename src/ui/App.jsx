@@ -9,6 +9,7 @@ import Signs, { SignPage } from './pages/Signs.jsx';
 import Progress from './pages/Progress.jsx';
 import Settings from './pages/Settings.jsx';
 import Practice from './pages/Practice.jsx';
+import Recordings from './pages/Recordings.jsx';
 
 const NAV = [
   ['today', '#/', 'Today', Icon.today],
@@ -17,7 +18,7 @@ const NAV = [
   ['progress', '#/progress', 'Progress', Icon.progress],
   ['settings', '#/settings', 'Settings', Icon.settings],
 ];
-const SECTION = { lesson: 'path', sign: 'signs', practice: 'today' };
+const SECTION = { lesson: 'path', sign: 'signs', practice: 'today', recordings: 'progress' };
 
 function useOnline() {
   const [on, setOn] = useState(navigator.onLine);
@@ -46,6 +47,7 @@ export default function App() {
     case 'sign': page = <SignPage key={arg} id={arg} />; break;
     case 'progress': page = <Progress />; break;
     case 'settings': page = <Settings />; break;
+    case 'recordings': page = <Recordings key={arg || 'all'} signId={arg} />; break;
     case 'practice': page = <Practice key={arg || 'loop'} forced={arg} />; break;
     default: page = <Today />;
   }
@@ -65,7 +67,7 @@ export default function App() {
       </nav>
       <main>
         {demo && <div className="banner">Demo data. Nothing you do here is saved.</div>}
-        {!online && <div className="banner">You're offline. Lessons and practice work; videos need internet.</div>}
+        {!online && <div className="banner">You're offline. Lessons, practice and saved videos work.</div>}
         {page}
       </main>
     </div>

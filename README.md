@@ -21,13 +21,16 @@ A personal, browser-based app for learning **American Sign Language (ASL)** from
   - **Flashcards** with spaced repetition, in both directions: sign → meaning, and meaning → sign (sign it yourself, then check against the video).
   - **Learn new signs**: watch at slow speed, copy the sign three times, then add it to your cards.
   - **Watch and choose**: see a sign, pick its meaning. It uses every published version of a sign, so you learn to recognise each one.
+  - **Mirror**: copy each sign beside its video, in a real mirror or on your own camera (shown mirrored), then rate yourself honestly: the app never pretends to judge your signing. Signs you rate "not yet" come back more often.
   - **Fingerspelling**: the app paces the letters and you spell along. It only uses words made of letters you have learned. Two clean words in a row make it faster, the letters you trip on come up more often, and each letter's video is one tap away.
+- **Your recordings**: in a Mirror round you can record a 5-second clip of yourself. Clips stay on your device (never uploaded), and for each sign the app plays your first try beside your latest, next to the reference video, so you can see your progress.
 - **Progress**: a weekly goal (5 of 7 days by default, so rest days don't break anything), practice time, signs known, fingerspelling speed, and each lesson's checklist.
 - **A dictionary** of every sign in the app, with all its published versions.
 - **Light and dark themes**, a phone-first layout, and an installable PWA that **works fully offline**, videos included (Settings → Save all videos for offline).
 
 <p>
   <img src="docs/screenshots/phone-quiz.png" width="240" alt="Watch and choose: what does this sign mean?">
+  <img src="docs/screenshots/phone-mirror-dark.png" width="240" alt="Mirror round: the sign's video, with your camera (or a real mirror) beside it">
   <img src="docs/screenshots/desktop-path-dark.png" width="49%" alt="Lesson path (dark theme)">
 </p>
 
@@ -53,7 +56,7 @@ The app is a practice companion. The best way to learn ASL is from Deaf teachers
 
 ## Privacy
 
-There are no accounts and nothing is sent to a server. Progress is saved in your browser's local storage, and videos in its cache. **Settings → Your data** saves a backup file, which you can restore on another device.
+There are no accounts and nothing is sent to a server. Progress is saved in your browser's local storage, and videos in its cache. The camera is used only in Mirror rounds, only after you turn it on; your recordings are kept in the browser's own database on your device and never leave it. **Settings → Your data** saves a backup file of your progress, which you can restore on another device (recordings are not included: download the ones you want to keep).
 
 ## Run it
 

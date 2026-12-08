@@ -56,7 +56,7 @@ export function spellableWords(pack, lessonState) {
 }
 
 /** Everything practiceLoop.focusCandidates needs. */
-export function loopContext(pack, state, now, { mirrorReady = false } = {}) {
+export function loopContext(pack, state, now, { mirrorReady = true } = {}) {
   const unlocked = unlockedSigns(pack, state.lessonState);
   const met = new Set(metSigns(state.cards));
   return {

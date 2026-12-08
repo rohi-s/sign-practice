@@ -47,8 +47,9 @@ export function makeDemoState(pack, now, seed = 7) {
   const quizLog = learned.flatMap((signId, i) =>
     [0, 1, 2].map((k) => ({ signId, lessonId: pack.lessons.find((l) => l.signs.includes(signId))?.id, correct: (i + k) % 5 !== 0, at: now - (k + 1) * DAY })),
   );
+  const mirrorLog = learned.slice(0, 6).map((signId, i) => ({ signId, rating: ['matched', 'close', 'notYet'][i % 3], at: now - (i + 1) * DAY }));
   return {
-    settings: { language: pack.id, theme: 'system', roundSeconds: 120, sessionRounds: 5, weeklyTarget: 5, hinglish: false },
+    settings: { language: pack.id, theme: 'system', roundSeconds: 120, sessionRounds: 5, weeklyTarget: 5, hinglish: false, mirrorView: true },
     cards,
     sessions,
     fingerspell: { msPerLetter: 820, streak: 1, letterStats: { A: { seen: 30, missed: 2 }, E: { seen: 22, missed: 6 }, M: { seen: 12, missed: 5 }, H: { seen: 14, missed: 6 }, L: { seen: 16, missed: 2 } } },
@@ -59,5 +60,6 @@ export function makeDemoState(pack, now, seed = 7) {
       [greetings.id]: Object.fromEntries(checksOf(greetings).slice(0, 1).map((id) => [id, true])),
     },
     lessonState: { current: polite.id, started, done: [intro.id] },
+    mirrorLog,
   };
 }

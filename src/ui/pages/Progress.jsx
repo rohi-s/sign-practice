@@ -8,6 +8,9 @@ import { metSigns, cardIdsFor } from '../../core/session.js';
 import { lettersPerSecond, weakestLetters } from '../../core/fingerspell.js';
 import { checkLesson } from '../../core/readiness.js';
 import { FOCUS } from '../../core/practiceLoop.js';
+import { mirrorSummary } from '../../core/mirror.js';
+import { listClips } from '../recordings.js';
+import { useEffect, useState } from 'react';
 
 export default function Progress() {
   const { state } = useApp();
@@ -21,6 +24,11 @@ export default function Progress() {
   const known = pack.signs.filter((s) => cardIdsFor(s.id).every((c) => isKnown(state.cards[c])));
   const snap = useProgressSnapshot();
   const weak = weakestLetters(state.fingerspell.letterStats || {});
+  const mirror = mirrorSummary(state.mirrorLog || []);
+  const [clipCount, setClipCount] = useState(null);
+  useEffect(() => {
+    listClips(pack.id).then((c) => setClipCount(c.length), () => setClipCount(0));
+  }, []);
 
   return (
     <div className="page">
@@ -85,6 +93,18 @@ export default function Progress() {
           <Stat n={lettersPerSecond(state.fingerspell.msPerLetter)} label="letters / second" />
           <Stat n={weak.length ? weak.join(' ') : '—'} label="letters to work on" />
         </div>
+      </section>
+
+      <section className="card">
+        <h2>Mirror practice</h2>
+        <div className="stats">
+          <Stat n={mirror.signs} label="signs mirrored" />
+          <Stat n={mirror.matched} label="matched last time" />
+          <Stat n={clipCount ?? '…'} label="recordings" />
+        </div>
+        <p className="fine">
+          Your own ratings, from Mirror rounds. <a href="#/recordings">Your recordings</a> stay on this device.
+        </p>
       </section>
 
       <section className="card">

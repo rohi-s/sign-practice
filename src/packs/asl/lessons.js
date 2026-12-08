@@ -43,7 +43,7 @@ export const lessons = [
       'Read the links below. They are the reference for this lesson, not the app.',
     ],
     signs: ['deaf', 'hearing', 'sign'],
-    practice: ['learnNew', 'review'],
+    practice: ['learnNew', 'review', 'mirror'],
     extra: [{ title: 'Read', text: 'Deaf culture, community and identity.', links: [WIKI_DEAF, NAD] }],
     readyWhen: [
       { type: 'selfCheck', id: 'read', text: 'I read about Deaf culture and could explain two things to a friend' },
@@ -61,7 +61,7 @@ export const lessons = [
       'For now, learn each sign on its own. Whole phrases (like "nice to meet you") will come in a later lesson from a real source, so you learn the natural way to say them.',
     ],
     signs: ['hello', 'bye', 'good', 'morning', 'nice', 'meet', 'how', 'fine', 'later'],
-    practice: ['learnNew', 'review', 'watchChoose'],
+    practice: ['learnNew', 'review', 'watchChoose', 'mirror'],
     readyWhen: [
       { type: 'known', signs: ['hello', 'bye', 'good', 'morning', 'nice', 'meet', 'how', 'fine', 'later'], share: 0.8, minDays: 3 },
       { type: 'quizAccuracy', min: 0.8, lastN: 10 },
@@ -79,7 +79,7 @@ export const lessons = [
       'Some signs have more than one version. Learn the first one well, and recognise the others when you see them.',
     ],
     signs: ['thank-you', 'welcome', 'please', 'sorry', 'excuse', 'yes', 'no', 'again', 'slow', 'understand', 'dont-know', 'wait'],
-    practice: ['learnNew', 'review', 'watchChoose'],
+    practice: ['learnNew', 'review', 'watchChoose', 'mirror'],
     readyWhen: [
       { type: 'known', signs: ['thank-you', 'welcome', 'please', 'sorry', 'excuse', 'yes', 'no', 'again', 'slow', 'understand', 'dont-know', 'wait'], share: 0.8, minDays: 3 },
       { type: 'quizAccuracy', min: 0.8, lastN: 10 },
@@ -98,7 +98,7 @@ export const lessons = [
       'The fingerspelling drill only uses words made of letters you have unlocked.',
     ],
     signs: letters('A', 'M'),
-    practice: ['learnNew', 'review', 'watchChoose', 'fingerspell'],
+    practice: ['learnNew', 'review', 'watchChoose', 'fingerspell', 'mirror'],
     readyWhen: [
       { type: 'known', signs: letters('A', 'M'), share: 0.9, minDays: 3 },
       { type: 'quizAccuracy', min: 0.85, lastN: 10 },
@@ -115,7 +115,7 @@ export const lessons = [
       'Practise spelling your own name every day until it flows.',
     ],
     signs: letters('N', 'Z'),
-    practice: ['learnNew', 'review', 'watchChoose', 'fingerspell'],
+    practice: ['learnNew', 'review', 'watchChoose', 'fingerspell', 'mirror'],
     readyWhen: [
       { type: 'known', signs: letters('N', 'Z'), share: 0.9, minDays: 3 },
       { type: 'selfCheck', id: 'myname', text: 'I can fingerspell my own full name smoothly' },
@@ -134,7 +134,7 @@ export const lessons = [
       'Questions like WHAT and WHERE come with a questioning face. Watch the signer\'s face, not just the hands.',
     ],
     signs: ['i-me', 'you', 'my', 'your', 'name', 'what', 'where', 'deaf', 'hearing', 'sign', 'learn', 'student', 'know'],
-    practice: ['learnNew', 'review', 'watchChoose', 'fingerspell'],
+    practice: ['learnNew', 'review', 'watchChoose', 'fingerspell', 'mirror'],
     readyWhen: [
       { type: 'known', signs: ['i-me', 'you', 'my', 'your', 'name', 'what', 'where', 'deaf', 'hearing', 'sign', 'learn', 'student', 'know'], share: 0.8, minDays: 3 },
       { type: 'quizAccuracy', min: 0.8, lastN: 10 },
@@ -149,7 +149,7 @@ export const lessons = [
     whyHinglish: 'Numbers har jagah aate hain: umar, time, daam, phone number. 1–10 har bade number ki neev hain.',
     tips: ['Practise counting up and down, then sign random digits, such as the digits of a phone number.', 'Watch the palm direction in each number video: it is part of the sign.'],
     signs: ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'],
-    practice: ['learnNew', 'review', 'watchChoose'],
+    practice: ['learnNew', 'review', 'watchChoose', 'mirror'],
     readyWhen: [
       { type: 'known', signs: ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'], share: 0.9, minDays: 3 },
       { type: 'quizAccuracy', min: 0.9, lastN: 10 },

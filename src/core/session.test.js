@@ -28,7 +28,7 @@ test('loop context counts due, new and met signs', () => {
   assert.deepEqual(metSigns(cards).sort(), ['a', 'd']);
   assert.deepEqual(dueCardIds(cards, ['a', 'b'], now), ['a|sign2meaning']);
   const ctx = loopContext(pack, { cards, lessonState: { started: ['l1'] }, fingerspell: {} }, now);
-  assert.deepEqual(ctx, { dueCount: 1, newAvailable: 1, fingerspellUnlocked: false, weakLetterCount: 0, quizPoolSize: 1, mirrorPoolSize: 0 });
+  assert.deepEqual(ctx, { dueCount: 1, newAvailable: 1, fingerspellUnlocked: false, weakLetterCount: 0, quizPoolSize: 1, mirrorPoolSize: 1 });
 });
 
 test('helpers', () => {

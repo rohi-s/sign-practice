@@ -58,7 +58,7 @@ function Credit({ refData, hidden }) {
   );
 }
 
-function Bar({ playing, onToggle, onReplay, speed, onSpeed }) {
+export function Bar({ playing, onToggle, onReplay, speed, onSpeed }) {
   return (
     <div className="video-bar">
       <button className="icon-btn" onClick={onToggle} aria-label={playing ? 'Pause' : 'Play'}>

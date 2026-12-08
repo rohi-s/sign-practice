@@ -11,8 +11,9 @@ import ReviewRound from '../rounds/ReviewRound.jsx';
 import LearnRound from '../rounds/LearnRound.jsx';
 import QuizRound from '../rounds/QuizRound.jsx';
 import SpellRound from '../rounds/SpellRound.jsx';
+import MirrorRound from '../rounds/MirrorRound.jsx';
 
-const ROUNDS = { review: ReviewRound, learnNew: LearnRound, watchChoose: QuizRound, fingerspell: SpellRound };
+const ROUNDS = { review: ReviewRound, learnNew: LearnRound, watchChoose: QuizRound, fingerspell: SpellRound, mirror: MirrorRound };
 
 export default function Practice({ forced }) {
   const { state, update } = useApp();

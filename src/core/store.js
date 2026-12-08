@@ -1,22 +1,23 @@
 // Local storage with a version number and a backup format.
-// All data stays on the device. Recordings (large video) will go in
-// IndexedDB separately; this store holds small JSON state.
+// All data stays on the device. Recordings (video) live in IndexedDB
+// (src/ui/recordings.js); this store holds small JSON state.
 //
 // The adapter is anything with getItem/setItem/removeItem/keys (localStorage
 // wrapped, or the in-memory one below for tests).
 
 export const PREFIX = 'sl.';
 export const SCHEMA_VERSION = 1;
-export const KEYS = ['settings', 'cards', 'sessions', 'fingerspell', 'quizLog', 'selfChecks', 'lessonState'];
+export const KEYS = ['settings', 'cards', 'sessions', 'fingerspell', 'quizLog', 'selfChecks', 'lessonState', 'mirrorLog'];
 
 export const DEFAULTS = Object.freeze({
-  settings: { language: 'asl', theme: 'system', roundSeconds: 120, sessionRounds: 5, weeklyTarget: 5, hinglish: false },
+  settings: { language: 'asl', theme: 'system', roundSeconds: 120, sessionRounds: 5, weeklyTarget: 5, hinglish: false, mirrorView: true },
   cards: {},
   sessions: [],
   fingerspell: { msPerLetter: 1000, streak: 0, letterStats: {} },
   quizLog: [],
   selfChecks: {},
   lessonState: { current: null, started: [], done: [] },
+  mirrorLog: [],
 });
 
 export function memoryAdapter(initial = {}) {

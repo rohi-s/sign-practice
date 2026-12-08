@@ -1,10 +1,12 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useApp } from '../store.jsx';
 import { pack, signById } from '../pack.js';
 import { SignVideos } from '../Video.jsx';
 import { PageHead } from '../parts.jsx';
 import { isKnown, DIRECTIONS, cardId } from '../../core/srs.js';
 import { lessonOfSign } from '../../core/session.js';
+import { lastRatings, RATINGS } from '../../core/mirror.js';
+import { listClips } from '../recordings.js';
 
 function statusOf(cards, id) {
   const cs = DIRECTIONS.map((d) => cards[cardId(id, d)]);
@@ -57,6 +59,7 @@ export function SignPage({ id }) {
   if (!s) return <div className="page"><PageHead title="Sign not found" back={{ href: '#/signs', label: 'Signs' }} /></div>;
   const lesson = pack.lessons.find((l) => l.id === lessonOfSign(pack, id));
   const cards = DIRECTIONS.map((d) => state.cards[cardId(id, d)]);
+  const mirror = lastRatings(state.mirrorLog || [])[id];
   return (
     <div className="page">
       <PageHead back={{ href: '#/signs', label: 'Signs' }} kicker={s.gloss} title={s.meaning.en} />
@@ -69,7 +72,9 @@ export function SignPage({ id }) {
         <ul className="plain">
           <li>Sign → meaning: {describe(cards[0])}</li>
           <li>Meaning → sign: {describe(cards[1])}</li>
+          <li>Mirror: {mirror ? `last time “${RATINGS[mirror.rating].label}”` : 'not mirrored yet'}</li>
         </ul>
+        <RecordingsLink id={id} />
         {lesson && (
           <p>
             From the lesson <a href={`#/lesson/${lesson.id}`}>{lesson.title}</a>.
@@ -84,4 +89,19 @@ function describe(c) {
   if (!c) return 'not studied yet';
   if (c.intervalDays === 0) return 'learning (comes back soon)';
   return `next review in ${c.intervalDays} day${c.intervalDays === 1 ? '' : 's'}`;
+}
+
+function RecordingsLink({ id }) {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    listClips(pack.id).then((cs) => setN(cs.filter((c) => c.signId === id).length), () => {});
+  }, [id]);
+  if (!n) return null;
+  return (
+    <p>
+      <a href={`#/recordings/${id}`}>
+        Your recordings of this sign ({n})
+      </a>
+    </p>
+  );
 }

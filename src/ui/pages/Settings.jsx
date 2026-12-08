@@ -3,6 +3,7 @@ import { useApp } from '../store.jsx';
 import { pack } from '../pack.js';
 import { RichText } from '../parts.jsx';
 import { packMedia, countSaved, saveAll } from '../media.js';
+import { listClips, deleteAllClips } from '../recordings.js';
 import { exportAll, checkBackup, importAll } from '../../core/store.js';
 
 export default function Settings() {
@@ -88,6 +89,15 @@ export default function Settings() {
       <OfflineVideos />
 
       <section className="card">
+        <h2>Mirror and recordings</h2>
+        <label className="field">
+          <span>Show my camera like a mirror</span>
+          <Choice k="mirrorView" options={[[true, 'On'], [false, 'Off']]} />
+        </label>
+        <MyRecordings demo={demo} />
+      </section>
+
+      <section className="card">
         <h2>Your data</h2>
         <p>Everything stays on this device. No account, no cloud. Save a backup file now and then, or to move to another device.</p>
         <div className="row">
@@ -160,5 +170,37 @@ function OfflineVideos() {
       </div>
       {msg && <p className="fine">{msg}</p>}
     </section>
+  );
+}
+
+function MyRecordings({ demo }) {
+  const [clips, setClips] = useState(null);
+  const refresh = () => listClips(pack.id).then(setClips, () => setClips([]));
+  useEffect(() => {
+    refresh();
+  }, []);
+  if (!clips) return null;
+  const mb = clips.reduce((a, c) => a + (c.size || 0), 0) / 1e6;
+  const removeAll = async () => {
+    if (!window.confirm(`Delete all ${clips.length} of your recordings? This can't be undone.`)) return;
+    await deleteAllClips(pack.id);
+    refresh();
+  };
+  return (
+    <>
+      <p>
+        {clips.length === 0 ? 'No recordings yet.' : `${clips.length} recording${clips.length === 1 ? '' : 's'} (${mb < 0.1 ? 'under 0.1' : mb.toFixed(1)} MB) on this device. `}
+        {clips.length > 0 && <a href="#/recordings">Open your recordings</a>}
+      </p>
+      <p className="fine">
+        The camera is only used in Mirror rounds, and video never leaves this device. Recordings are not part of the backup file; download the ones you want to keep from
+        Your recordings.{demo ? ' In demo mode they are kept in memory only.' : ''}
+      </p>
+      {clips.length > 0 && (
+        <button className="btn" onClick={removeAll}>
+          Delete all recordings
+        </button>
+      )}
+    </>
   );
 }

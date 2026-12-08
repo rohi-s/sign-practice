@@ -26,7 +26,13 @@ const browser = await puppeteer.launch({
   executablePath: FIREFOX,
   headless: true,
   userDataDir: profile,
-  extraPrefsFirefox: { 'media.autoplay.default': 0, 'media.volume_scale': '0.0' },
+  extraPrefsFirefox: {
+    'media.autoplay.default': 0,
+    'media.volume_scale': '0.0',
+    // A fake camera (test pattern), allowed without a prompt: for the Mirror round.
+    'media.navigator.streams.fake': true,
+    'media.navigator.permission.disabled': true,
+  },
 });
 
 const errors = [];
@@ -164,6 +170,47 @@ try {
   await expectText(page, '“LETTER-');
   log('Letter videos to check against, one per letter of the word');
 
+  step = 'mirror round';
+  await go(page, '#/practice/mirror');
+  await click(page, 'Start');
+  await expectText(page, 'Turn on camera');
+  log('Mirror round starts with the camera off (mirror / no-camera path)');
+  await click(page, 'Turn on camera');
+  await page.waitForFunction(() => document.querySelector('video.cam')?.videoWidth > 0, { timeout: 10000 });
+  log('Camera turns on only when asked, shown mirrored beside the sign video');
+  await click(page, 'Record 5 s');
+  await expectText(page, 'Recording', 8000);
+  await sleep(1500);
+  await click(page, 'Stop');
+  await expectText(page, 'Keep recording', 8000);
+  const disabled = await page.$$eval('.grade', (b) => b.every((x) => x.disabled));
+  if (!disabled) throw new Error('ratings should wait until the recording is kept or discarded');
+  await click(page, 'Keep recording');
+  await expectText(page, 'Saved on this device (1)');
+  const clipCount = await page.evaluate(
+    () =>
+      new Promise((resolve) => {
+        const r = indexedDB.open('sign-practice-recordings');
+        r.onsuccess = () => {
+          const q = r.result.transaction('clips').objectStore('clips').getAll();
+          q.onsuccess = () => resolve(q.result.map((c) => ({ size: c.blob?.size, lang: c.lang, sign: c.signId })));
+        };
+      }),
+  );
+  if (clipCount.length !== 1 || !(clipCount[0].size > 1000) || clipCount[0].lang !== 'asl') throw new Error(`recording not saved: ${JSON.stringify(clipCount)}`);
+  log(`Recording saved on the device only (IndexedDB, ${Math.round(clipCount[0].size / 1024)} KB)`);
+  await click(page, 'Matched the video');
+  const mlog = await page.evaluate(() => JSON.parse(localStorage.getItem('sl.asl.mirrorLog') || '[]'));
+  if (mlog.length !== 1 || mlog[0].rating !== 'matched') throw new Error(`mirror rating not saved: ${JSON.stringify(mlog)}`);
+  log('Self-rating saved; the next sign comes up');
+
+  step = 'recordings page';
+  await go(page, `#/recordings/${clipCount[0].sign}`);
+  await expectText(page, 'Your recording');
+  await page.waitForFunction(() => [...document.querySelectorAll('.clip video')].some((v) => v.videoWidth > 0), { timeout: 10000 });
+  await expectText(page, 'All recordings (1)');
+  log('Your recordings: the clip plays beside the sign video');
+
   step = 'watch and choose (demo data)';
   const demo = await newPage();
   await go(demo, '#/practice/watchChoose', '?demo');
@@ -182,11 +229,11 @@ try {
   log('Demo mode never touches saved progress');
 
   step = 'pages render';
-  for (const [hash, needle] of [['#/path', 'From zero to conversation'], ['#/signs', 'thank you'], ['#/sign/deaf', 'Version 3'], ['#/progress', 'Weekly goal'], ['#/settings', 'Sources and credits']]) {
+  for (const [hash, needle] of [['#/path', 'From zero to conversation'], ['#/signs', 'thank you'], ['#/sign/deaf', 'Version 3'], ['#/progress', 'Weekly goal'], ['#/settings', 'Sources and credits'], ['#/recordings', 'Your recordings']]) {
     await go(demo, hash, '?demo');
     await expectText(demo, needle);
   }
-  log('Path, Signs, Sign, Progress and Settings render');
+  log('Path, Signs, Sign, Progress, Settings and Recordings render');
 
   step = 'service worker';
   await go(page, '#/');
@@ -230,6 +277,7 @@ try {
     await shoot(phone, 'phone-lesson', '#/lesson/greetings');
     await shoot(phone, 'phone-quiz', '#/practice/watchChoose', (p) => click(p, 'Start'));
     await shoot(phone, 'phone-spell-dark', '#/practice/fingerspell', (p) => click(p, 'Start'));
+    await shoot(phone, 'phone-mirror-dark', '#/practice/mirror', (p) => click(p, 'Start'));
     const wide = await newPage(1280, 800);
     await shoot(wide, 'desktop-today', '#/');
     await shoot(wide, 'desktop-path-dark', '#/path');
