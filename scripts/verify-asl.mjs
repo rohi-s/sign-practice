@@ -1,0 +1,161 @@
+#!/usr/bin/env node
+// Check every reference in the ASL pack before it ships, and record the date.
+//
+//  - ASL Signbank entries: for each [glossId, ID gloss] we ask Signbank for the
+//    entry and check that (1) the ID gloss is exactly the one in our data,
+//    (2) the sign's English "translation equivalents" include our keyword
+//    (`match`), and (3) a published video exists. So an id typo can't
+//    silently show the wrong sign.
+//  - The video is saved, unmodified, to public/media/asl/<glossId>.mp4 so the
+//    app works offline (CC BY-NC-SA 4.0; Signbank's conditions allow re-use
+//    and sharing with citation and a link to the entry). An existing copy is
+//    re-downloaded if its size no longer matches Signbank's.
+//  - Other links (NAD, Wikipedia, Lifeprint, Signbank pages): must answer 200.
+//
+// Writes src/packs/asl/verified.js and public/media/asl/ATTRIBUTION.md.
+// Exits 1 if anything failed.   npm run verify:asl
+
+import { existsSync, mkdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { signs, letterSigns } from '../src/packs/asl/signs.js';
+import { lessons, learnMore } from '../src/packs/asl/lessons.js';
+import { sources, SIGNBANK_REFERENCE } from '../src/packs/asl/sources.js';
+import { glossRow, sleep, UA } from './signbank.mjs';
+
+const TODAY = new Date().toISOString().slice(0, 10);
+const MEDIA_DIR = new URL('../public/media/asl/', import.meta.url);
+const OUT = new URL('../src/packs/asl/verified.js', import.meta.url);
+const norm = (s) => String(s).toLowerCase().replace(/\s+/g, ' ').trim();
+
+const entries = new Map(); // glossId -> { gloss, match, usedBy }
+for (const s of [...signs, ...letterSigns])
+  for (const [id, gloss] of s.sb) {
+    if (entries.has(id)) throw new Error(`gloss ${id} used twice (${entries.get(id).usedBy} and ${s.id})`);
+    entries.set(id, { gloss, match: s.match, usedBy: s.id });
+  }
+
+const links = new Set();
+for (const l of lessons) for (const x of l.extra || []) for (const r of x.links || []) links.add(r.url);
+for (const r of learnMore) links.add(r.url);
+for (const s of Object.values(sources)) {
+  links.add(s.url);
+  if (s.terms) links.add(s.terms);
+}
+
+async function retry(fn, tries = 3) {
+  for (let i = 1; ; i++) {
+    try {
+      return await fn();
+    } catch (e) {
+      if (i >= tries) throw e;
+      await sleep(1500 * i);
+    }
+  }
+}
+
+async function download(url, file) {
+  const res = await fetch(url, { headers: { 'User-Agent': UA } });
+  if (!res.ok) throw new Error(`video HTTP ${res.status}`);
+  const type = res.headers.get('content-type') || '';
+  if (!type.startsWith('video/')) throw new Error(`video served as "${type}"`);
+  const buf = Buffer.from(await res.arrayBuffer());
+  writeFileSync(file, buf);
+  return buf;
+}
+
+async function remoteSize(url) {
+  const res = await fetch(url, { method: 'HEAD', headers: { 'User-Agent': UA } });
+  if (!res.ok) throw new Error(`video HTTP ${res.status}`);
+  return Number(res.headers.get('content-length'));
+}
+
+async function checkEntry(id, { gloss, match }) {
+  const row = await retry(() => glossRow(id));
+  if (row.gloss !== gloss) return { ok: false, why: `ID gloss is "${row.gloss}", expected "${gloss}"` };
+  if (!row.translations.map(norm).includes(norm(match)))
+    return { ok: false, why: `"${match}" is not among its English keywords [${row.translations.join(', ')}]` };
+  if (!row.video) return { ok: false, why: 'no published video' };
+  const file = new URL(`${id}.mp4`, MEDIA_DIR);
+  const size = await retry(() => remoteSize(row.video));
+  let buf;
+  if (existsSync(file) && statSync(file).size === size) buf = readFileSync(file);
+  else buf = await retry(() => download(row.video, file));
+  if (buf.length !== size) return { ok: false, why: `downloaded ${buf.length} bytes, Signbank says ${size}` };
+  return { ok: true, gloss: row.gloss, video: row.video, bytes: buf.length, sha256: createHash('sha256').update(buf).digest('hex') };
+}
+
+async function checkLink(url) {
+  const res = await retry(() => fetch(url, { headers: { 'User-Agent': UA }, redirect: 'follow' }));
+  await res.arrayBuffer().catch(() => {});
+  return res.ok ? { ok: true } : { ok: false, why: `HTTP ${res.status}` };
+}
+
+mkdirSync(MEDIA_DIR, { recursive: true });
+const result = { checkedOn: TODAY, entries: {}, links: {} };
+const failures = [];
+
+console.log(`Checking ${entries.size} ASL Signbank entries (one at a time, politely)…`);
+for (const [id, e] of entries) {
+  let r;
+  try {
+    r = await checkEntry(id, e);
+  } catch (err) {
+    r = { ok: false, why: err.message };
+  }
+  if (r.ok) {
+    result.entries[id] = { gloss: r.gloss, bytes: r.bytes, sha256: r.sha256, verifiedOn: TODAY };
+    process.stdout.write('.');
+  } else {
+    failures.push(`entry ${id} ${e.gloss} (${e.usedBy}): ${r.why}`);
+    process.stdout.write('x');
+  }
+  await sleep(250);
+}
+console.log(`\nChecking ${links.size} links…`);
+for (const url of links) {
+  let r;
+  try {
+    r = await checkLink(url);
+  } catch (err) {
+    r = { ok: false, why: err.message };
+  }
+  if (r.ok) result.links[url] = { verifiedOn: TODAY };
+  else failures.push(`link ${url}: ${r.why}`);
+}
+
+const sorted = { ...result, entries: Object.fromEntries(Object.entries(result.entries).sort((a, b) => a[0] - b[0])) };
+writeFileSync(
+  OUT,
+  `// Generated by scripts/verify-asl.mjs — do not edit by hand.\n// Each entry was fetched and checked on the date shown; sha256 is of the\n// unmodified video in public/media/asl/.\nexport const verified = ${JSON.stringify(sorted, null, 1)};\n`,
+);
+
+const rows = [...entries]
+  .filter(([id]) => result.entries[id])
+  .map(([id, e]) => `| \`${id}.mp4\` | ${e.gloss} | https://aslsignbank.com/dictionary/gloss/${id}.html |`);
+writeFileSync(
+  new URL('ATTRIBUTION.md', MEDIA_DIR),
+  `# ASL sign videos: source and license
+
+These videos are **unmodified copies** from **ASL Signbank** (ASL Signbank, 2026):
+
+> ${SIGNBANK_REFERENCE}
+
+ASL Signbank is developed and maintained by researchers at the University of Connecticut and Gallaudet University.
+The videos are licensed **CC BY-NC-SA 4.0** (https://creativecommons.org/licenses/by-nc-sa/4.0/), as stated in
+Signbank's conditions of use (https://aslsignbank.com/about/conditions/). They are **not** covered by this
+repository's MIT license. Non-commercial use only; share alike; please cite ASL Signbank as above.
+
+Each file is named after its Signbank gloss id and links back to its entry. Generated by \`npm run verify:asl\`
+(last checked ${TODAY}).
+
+| File | ID gloss | Signbank entry |
+|---|---|---|
+${rows.join('\n')}
+`,
+);
+
+if (failures.length) {
+  console.error(`\n${failures.length} problem(s):\n  ${failures.join('\n  ')}`);
+  process.exit(1);
+}
+console.log(`All ${entries.size} entries and ${links.size} links OK. Wrote src/packs/asl/verified.js`);

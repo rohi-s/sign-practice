@@ -1,0 +1,41 @@
+# dependencies and build output
+node_modules/
+dist/
+dist-ssr/
+coverage/
+.vite/
+*.tsbuildinfo
+
+# local config and secrets
+.env
+.env.*
+!.env.example
+*.local
+CLAUDE.local.md
+.claude/settings.local.json
+
+# personal data: recordings, exports, real progress
+recordings/
+personal/
+exports/
+*.webm
+*.mp4
+*.mov
+sign-language-backup*.json
+progress-export*.json
+
+# test / browser tooling output
+test-results/
+playwright-report/
+screenshots/tmp/
+
+# editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+*.log
+scripts/cache/
+
+# ASL Signbank videos ARE committed (CC BY-NC-SA 4.0, unmodified, see public/media/asl/ATTRIBUTION.md)
+!public/media/asl/*.mp4
