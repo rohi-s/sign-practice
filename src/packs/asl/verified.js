@@ -2,495 +2,1272 @@
 // Each entry was fetched and checked on the date shown; sha256 is of the
 // unmodified video in public/media/asl/.
 export const verified = {
- "checkedOn": "2026-12-07",
+ "checkedOn": "2026-12-08",
  "entries": {
+  "6": {
+   "gloss": "AFTERNOON",
+   "bytes": 206317,
+   "sha256": "5fdad488e53461acb8075b8034dd77b9ae743f8f5ef6831fa740fe6e86f3c845",
+   "verifiedOn": "2026-12-08"
+  },
+  "15": {
+   "gloss": "ANGRY",
+   "bytes": 368940,
+   "sha256": "d300b1ad91038910436890855c82c698e4f27a2c5acf464ea2a3dcaf0a9b09e3",
+   "verifiedOn": "2026-12-08"
+  },
+  "29": {
+   "gloss": "BAD",
+   "bytes": 184316,
+   "sha256": "afd3c40c53e03e7dc2d8aa93424cc6f40e7722eaf9c1513299806b68f71d4db5",
+   "verifiedOn": "2026-12-08"
+  },
+  "52": {
+   "gloss": "BROTHERix",
+   "bytes": 364594,
+   "sha256": "d4ee1ba319449b193077808fd85600ce46c1b4d1d40c7cf483c4736d7110ceb0",
+   "verifiedOn": "2026-12-08"
+  },
+  "53": {
+   "gloss": "BROWN",
+   "bytes": 169162,
+   "sha256": "e1c8c0c956187cb501079de6e57e5185776a1273caf51dca457bd71c51afe8bc",
+   "verifiedOn": "2026-12-08"
+  },
+  "75": {
+   "gloss": "CHILD",
+   "bytes": 132907,
+   "sha256": "853263d7a0d051a91e8764b9334a0d5b56b6bb9c52481560e64b92cf92414e13",
+   "verifiedOn": "2026-12-08"
+  },
+  "102": {
+   "gloss": "DAYdown",
+   "bytes": 387005,
+   "sha256": "b08986ee62299213f959c341321f3589c0bab3d4b1dda208bc304b44090d7899",
+   "verifiedOn": "2026-12-08"
+  },
   "103": {
    "gloss": "DEAFdown",
    "bytes": 291188,
    "sha256": "82382c4301c59246a52db90c1c1f152a5cc6cf78f5c34b28ae79d40dfc3e0f6b",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "104": {
    "gloss": "DEAFb",
    "bytes": 376306,
    "sha256": "8f877a286b4cc97529a01811eedba69a1fefee298d55a994a7465d399b454fd9",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "113": {
    "gloss": "DON'T-KNOWrot",
    "bytes": 96502,
    "sha256": "cb4b3730a30266203c0dfb07c6a9168d738add8006f2ac24b73e86ec8789f7d4",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
+  },
+  "114": {
+   "gloss": "DON'T-LIKE",
+   "bytes": 277035,
+   "sha256": "96bc59fe8ad8562dfa075f68d0c2ff598b9cd0d5d1bd51cbf8f1a74402ba04fb",
+   "verifiedOn": "2026-12-08"
+  },
+  "119": {
+   "gloss": "DRINKc",
+   "bytes": 73793,
+   "sha256": "4455174f01f7a951402de384e4c728687106d4ddfda3ed09a2b7c9785bf8bcfc",
+   "verifiedOn": "2026-12-08"
+  },
+  "152": {
+   "gloss": "HOME",
+   "bytes": 167034,
+   "sha256": "5e1c53909c215b59777297172d110247eedbbacedc74e646373359028463c7c6",
+   "verifiedOn": "2026-12-08"
   },
   "169": {
    "gloss": "LATERasym",
    "bytes": 339183,
    "sha256": "c387d9505aa0a3156b70fb87ef4aab856844c2ca50710cd2d2491aa404531648",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "170": {
    "gloss": "LEARN",
    "bytes": 335979,
    "sha256": "2abfb3ca158edf83d796a035923a0d58752b5b0fbd5c994b26fb97ac80ceb4cf",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
+  },
+  "179": {
+   "gloss": "LOVEs",
+   "bytes": 96270,
+   "sha256": "6042b666c1299b9d902ff07bcd25e2ba3aa43d25b7f1e141c8c152c68340d915",
+   "verifiedOn": "2026-12-08"
   },
   "190": {
    "gloss": "MORNING",
    "bytes": 164195,
    "sha256": "22745254dc6aad9d01e3728498e66034918c9c170745ea6972851585ac204e50",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "198": {
    "gloss": "NICE",
    "bytes": 93337,
    "sha256": "7c32c18d365c9157231663ac054d067828efd7baec1459d547e85b3f74276712",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
+  },
+  "245": {
+   "gloss": "SAD",
+   "bytes": 169067,
+   "sha256": "948fc275d55f3cd9b1aab95fb45d0318703841b349402045fd65d2e1c2a5b152",
+   "verifiedOn": "2026-12-08"
+  },
+  "246": {
+   "gloss": "SCARED5",
+   "bytes": 138892,
+   "sha256": "5421f83a8864b350a0078778ca3c055d5e60793df76bda68ac34402727e69a9b",
+   "verifiedOn": "2026-12-08"
+  },
+  "247": {
+   "gloss": "SCHOOL",
+   "bytes": 152680,
+   "sha256": "c13fea0246d7197093fb77fb0ba8ce33221492473b4af14b69ee24397e11a027",
+   "verifiedOn": "2026-12-08"
+  },
+  "255": {
+   "gloss": "SICKstr",
+   "bytes": 180414,
+   "sha256": "d57c98ccce19f16b8e2e27efacc13851c77d326bd86d86bc38a5f7d6a48b4995",
+   "verifiedOn": "2026-12-08"
   },
   "256": {
    "gloss": "SIGN",
    "bytes": 156758,
    "sha256": "e42ebff4f17895811c5cb9a7599b00d2da9e432690750e7c78b9c606fba9a104",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
+  },
+  "260": {
+   "gloss": "SISTERth",
+   "bytes": 160894,
+   "sha256": "a3f28376e81f34a88c3edabc50c7479abf90e6cd90fc92f9bb2595cfe32dbe2e",
+   "verifiedOn": "2026-12-08"
   },
   "261": {
    "gloss": "SLOW",
    "bytes": 169035,
    "sha256": "6ecf6a9f23a9ecfe30563e098073043eb250382013e6fcc3b95b088e4a8d5dc3",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
+  },
+  "293": {
+   "gloss": "THIRSTY",
+   "bytes": 200279,
+   "sha256": "a5edb8ac8c5262d50f18d0159766f4485ababe6f7d6f0ccb7b5a5c62d0d37863",
+   "verifiedOn": "2026-12-08"
+  },
+  "297": {
+   "gloss": "TIRED",
+   "bytes": 247850,
+   "sha256": "45ed215dd0109eeed787d89dfd4a02ec7535fc6a9e605f335cdf7ee365f8daf5",
+   "verifiedOn": "2026-12-08"
+  },
+  "299": {
+   "gloss": "TODAY",
+   "bytes": 260504,
+   "sha256": "cd830b4e69a9f3861137b3dd50ff7095711b2009e563976ace9c09a3c09d31a7",
+   "verifiedOn": "2026-12-08"
+  },
+  "301": {
+   "gloss": "TOMORROW",
+   "bytes": 218021,
+   "sha256": "6b8ded2423c87ec3fe7109520a6aa77808306a6d7659929640d5d3f440a41746",
+   "verifiedOn": "2026-12-08"
   },
   "311": {
    "gloss": "UNDERSTAND",
    "bytes": 202357,
    "sha256": "4d0740120b373eeae4f5c67e277495aef6260a8f4533e64a897f59ae0dea2f77",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
+  },
+  "327": {
+   "gloss": "YESTERDAYth",
+   "bytes": 187140,
+   "sha256": "c76bd83e37245aa1ca9e95010f248ed52bc5dfda961394ffaf5815cf04a94277",
+   "verifiedOn": "2026-12-08"
+  },
+  "328": {
+   "gloss": "YESTERDAYy",
+   "bytes": 182625,
+   "sha256": "8a99ff5e0d74f97eb659a21c8a4c03b92148edda8965e656cbcb3ef38cb49593",
+   "verifiedOn": "2026-12-08"
+  },
+  "377": {
+   "gloss": "BOY",
+   "bytes": 326101,
+   "sha256": "ca70f0105d690ca2a8cd91db97614d9af52b6b770d6016a997f06ed8a7d6b210",
+   "verifiedOn": "2026-12-08"
+  },
+  "392": {
+   "gloss": "BANANAfull",
+   "bytes": 358991,
+   "sha256": "f97a24744039db12550e38e80c4fc926c92a0a6cdf5c8b994e34dc67d3fd9422",
+   "verifiedOn": "2026-12-08"
+  },
+  "399": {
+   "gloss": "EAT",
+   "bytes": 329407,
+   "sha256": "5cb52c3e505ecc9d57039db054908da598b6f107ac52dc67066eac5c21869b29",
+   "verifiedOn": "2026-12-08"
   },
   "400": {
    "gloss": "AGAIN",
    "bytes": 184309,
    "sha256": "9160f1ace5fed160fe17b74d408b5429801ca833d3c75bb70a33d2ec05bbdaec",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
+  },
+  "406": {
+   "gloss": "APPLEx",
+   "bytes": 196021,
+   "sha256": "7250c01f23fbc9f6f49e791c6716ddc90132bd9d0a3ebe4558a732801208ba46",
+   "verifiedOn": "2026-12-08"
+  },
+  "407": {
+   "gloss": "BABY",
+   "bytes": 249069,
+   "sha256": "855bd12d1c77c303f7e909153f0a2ee0e980ea3c16e71082917546b2a4073cf0",
+   "verifiedOn": "2026-12-08"
+  },
+  "415": {
+   "gloss": "BLACK",
+   "bytes": 258405,
+   "sha256": "a48feb2911cafb57261aa73851e5d1a8dbf95530b4f23189be63aef665dd79ca",
+   "verifiedOn": "2026-12-08"
+  },
+  "417": {
+   "gloss": "BLUE",
+   "bytes": 278425,
+   "sha256": "4abd1c17635e4faa45af3c382b59234794dd61a4273324f98f546148fbfe7b89",
+   "verifiedOn": "2026-12-08"
   },
   "425": {
    "gloss": "BYE-BYE",
    "bytes": 150336,
    "sha256": "e2c4731541a76d3ab01312fbbe25d3fcd7b46cbd0c9d4e457bc92b7a07c8216a",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
+  },
+  "432": {
+   "gloss": "COLD",
+   "bytes": 125435,
+   "sha256": "a186f04162ffd8c793b248acfed0e34c9532570122b875fdb36a07282026403d",
+   "verifiedOn": "2026-12-08"
+  },
+  "433": {
+   "gloss": "COLOR",
+   "bytes": 93234,
+   "sha256": "30211f3042473fc24bb298cbfb1bc6bd77caa249699134aa224b7a55400ea225",
+   "verifiedOn": "2026-12-08"
+  },
+  "434": {
+   "gloss": "COMEstr",
+   "bytes": 93068,
+   "sha256": "e737156cdf8fbee5cc307d867f22fff38b96a555b8f89f31881f7316dda4d79e",
+   "verifiedOn": "2026-12-08"
+  },
+  "442": {
+   "gloss": "DON'T-WANT",
+   "bytes": 118273,
+   "sha256": "d4a15dbd7434e912a6851f0daa7068e033624e46d5aa77058a5d3ef674606819",
+   "verifiedOn": "2026-12-08"
+  },
+  "447": {
+   "gloss": "EGG",
+   "bytes": 318562,
+   "sha256": "9db98c3c425b44fbf45b9202c8a9559d48937f2a9f51f56972223e05bb52b8b6",
+   "verifiedOn": "2026-12-08"
+  },
+  "452": {
+   "gloss": "FATHERwig",
+   "bytes": 91951,
+   "sha256": "c4acd42ca147c29471c28e0f586a283fa018e03ced703188fd859eea0aa405ab",
+   "verifiedOn": "2026-12-08"
   },
   "455": {
    "gloss": "FINErep",
    "bytes": 77906,
    "sha256": "cc89811c35defa94fa1ed3eae1a0877dfda376d4e24c1d6f767b0e9a015bb5dc",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
+  },
+  "456": {
+   "gloss": "FINISH",
+   "bytes": 110454,
+   "sha256": "7037feea2d43014f5be7802c4528c41dffdd62a38c9658c5eb7d2deb47910c0b",
+   "verifiedOn": "2026-12-08"
   },
   "459": {
    "gloss": "FIVE",
    "bytes": 87453,
    "sha256": "a03827e55e4c7860fff34648a77ca3c93487ca4d1009b431d192c853c504fe9e",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "461": {
    "gloss": "FOUR",
    "bytes": 84838,
    "sha256": "d5fcd2bb8761df3d3cf06617f1fdd461afb23118548d1b18dd9b416f4c81d6b9",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
+  },
+  "462": {
+   "gloss": "FRIEND",
+   "bytes": 146666,
+   "sha256": "639193e3b79454a603cee4faf9c5258853da30df677b7c126aa525c0c4334693",
+   "verifiedOn": "2026-12-08"
+  },
+  "465": {
+   "gloss": "GIRL",
+   "bytes": 84037,
+   "sha256": "e466a947e58f3be0c078c6ad04cb70aad1b995ab2d5b74394fb4d7368dbe7b34",
+   "verifiedOn": "2026-12-08"
+  },
+  "469": {
+   "gloss": "GOix",
+   "bytes": 106943,
+   "sha256": "28c59686f5ce317b062b06a60490c1b024a609b9c5fc25d79b567d8bb26419a2",
+   "verifiedOn": "2026-12-08"
   },
   "472": {
    "gloss": "GOOD",
    "bytes": 77047,
    "sha256": "0f729d7a229b1d047318ffaf4712d75ea1affa31c00d23aad082b5e1704fe4ad",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
+  },
+  "475": {
+   "gloss": "GREEN",
+   "bytes": 73839,
+   "sha256": "02699c0cf86d2fe2988ba05df020d1b3daf16d02d28ac450481347501f182f01",
+   "verifiedOn": "2026-12-08"
+  },
+  "476": {
+   "gloss": "HAPPY",
+   "bytes": 201033,
+   "sha256": "da3f3d348e1fde83366d177c4ccaa8226ed4c3cede08b1510bc6c46a8bb13944",
+   "verifiedOn": "2026-12-08"
   },
   "482": {
    "gloss": "HELLO",
    "bytes": 170814,
    "sha256": "c9611697540f4985f9b107429f72325f3ad1c70376be413ecef36c250065034c",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
+  },
+  "483": {
+   "gloss": "HELPstr",
+   "bytes": 172097,
+   "sha256": "f7ee8f8f00258c59303eaef3001acab5ca191cad5141ecce00c2dd7bdb9d9c27",
+   "verifiedOn": "2026-12-08"
+  },
+  "485": {
+   "gloss": "HOT",
+   "bytes": 155238,
+   "sha256": "c2973b83c5a86bc05be429045eab73cd4556c8121f8f3db75f44be7b7084b687",
+   "verifiedOn": "2026-12-08"
+  },
+  "486": {
+   "gloss": "HOUSE",
+   "bytes": 188385,
+   "sha256": "c86a16f3a26d5f1c9eeb188404ba67bb8f2323d986b123f48c5a0562149439ea",
+   "verifiedOn": "2026-12-08"
   },
   "487": {
    "gloss": "HOW",
    "bytes": 157167,
    "sha256": "cebd6b367c6e5469218fc2e705ffb7b28329982b2fe5ba4328ceac795abca915",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
+  },
+  "488": {
+   "gloss": "DESIRE",
+   "bytes": 345571,
+   "sha256": "4b0295220e6d45248f2f497410157a1458d1f9ec8ec43c0e230ff57e99eaf7ee",
+   "verifiedOn": "2026-12-08"
   },
   "493": {
    "gloss": "LETTER-A",
    "bytes": 316098,
    "sha256": "c34ddaa27d48d6888f78e9b1b30b7d9313430577b9c9e44e327cf3227351ae0f",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "494": {
    "gloss": "LETTER-D",
    "bytes": 300117,
    "sha256": "f3bed358e02c206ae4e6a44c76e5f0182f1dcedfbd41f65fbe23d2477f3b6249",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "495": {
    "gloss": "LETTER-I",
    "bytes": 299763,
    "sha256": "aa0a2521b43847c93746fdbc70783574c1f561075b3dd17fc14a1a8a9c78916f",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
+  },
+  "498": {
+   "gloss": "LIKE",
+   "bytes": 304678,
+   "sha256": "620fb9ba3b5064d4a9c03336f5dfb81ede9a800eb56959ab4209906dccab6599",
+   "verifiedOn": "2026-12-08"
+  },
+  "503": {
+   "gloss": "MAN5",
+   "bytes": 148570,
+   "sha256": "3f23d8ec6f8ef77040a78f447727f7a431dd6e4d836c58ff97f150a36e475e75",
+   "verifiedOn": "2026-12-08"
+  },
+  "506": {
+   "gloss": "MILKasym",
+   "bytes": 138956,
+   "sha256": "7a79f544dd836441a4b58db449f9566dcc5ff9f0214e75dad9627e8b8a46ca47",
+   "verifiedOn": "2026-12-08"
+  },
+  "508": {
+   "gloss": "MORE",
+   "bytes": 179884,
+   "sha256": "fdc37997a957eade7b6e67858de6b88a88b1e07bb3f09ae21acff7b308494932",
+   "verifiedOn": "2026-12-08"
+  },
+  "509": {
+   "gloss": "MOTHERwig",
+   "bytes": 144909,
+   "sha256": "6d409dc4e3c8d3882a8fa342e881514223ee31162d9165f6481d1d3a4763e868",
+   "verifiedOn": "2026-12-08"
   },
   "511": {
    "gloss": "NAME",
    "bytes": 89353,
    "sha256": "75d4c8d950db81458359045f5a4060cf79de117b37668e96c30ca9abf6b5608e",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "512": {
    "gloss": "NO",
    "bytes": 66674,
    "sha256": "5f425d419d61ac126b78478b584ebac744908ed1e2163ef575a0034fe4e17c11",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
+  },
+  "517": {
+   "gloss": "NOW",
+   "bytes": 90214,
+   "sha256": "6b4173c327ec4410e2fd47954f43dc542a02f599f333164099613c5ca5988ec9",
+   "verifiedOn": "2026-12-08"
   },
   "519": {
    "gloss": "ONE",
    "bytes": 85363,
    "sha256": "460e421cb6f778c7b1d5ef8c7da186dfaf36eb2710025bc18dbc8c652e502ad5",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
+  },
+  "521": {
+   "gloss": "ORANGE",
+   "bytes": 71233,
+   "sha256": "2ec4937f44934fed6eaffa5865e43e020c41ed07309b23c29674081669c9b78f",
+   "verifiedOn": "2026-12-08"
   },
   "527": {
    "gloss": "PLEASE",
    "bytes": 1517274,
    "sha256": "f7096c42d03924f79b43ab61961a7abb12cac023c163c0a59509335704105e7f",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
+  },
+  "531": {
+   "gloss": "RED",
+   "bytes": 1070283,
+   "sha256": "b67bc89a3bcf6ed64005dffb81b3fcefd9e2dc22f6c5ca807c9ee487649f4402",
+   "verifiedOn": "2026-12-08"
   },
   "554": {
    "gloss": "KNOWbb",
    "bytes": 265419,
    "sha256": "58ee8c74bff032590a9aa6644c2d31def9c143f0ef600e9ed491587c50aaa308",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
+  },
+  "558": {
+   "gloss": "FRIDAY",
+   "bytes": 85930,
+   "sha256": "1e8c5bedda229830b11d1135bd5ab31501327dd0d90151eca58857723595724d",
+   "verifiedOn": "2026-12-08"
   },
   "566": {
    "gloss": "SORRY",
    "bytes": 154053,
    "sha256": "3b42008dd99c558ae3c22698d9b11b5a7e0fb5b83c33c6141ce4e4cc786bb0e9",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
+  },
+  "568": {
+   "gloss": "WHITE",
+   "bytes": 231758,
+   "sha256": "4e543c2f7e04b76a1e2beb093323ac71ebc4cec7eae93117f3d403ecb1c43991",
+   "verifiedOn": "2026-12-08"
+  },
+  "570": {
+   "gloss": "PEOPLEdis",
+   "bytes": 1121488,
+   "sha256": "2ce47c3360f62d229fc74436ffe87b2bd000253ee73fdf4477778d6fd9daac22",
+   "verifiedOn": "2026-12-08"
   },
   "603": {
    "gloss": "SIX",
    "bytes": 126948,
    "sha256": "f116c71cf05fa6907f63ab2963c679a327bdb1629904ffc915e4a6e08f96e765",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "612": {
    "gloss": "TEN",
    "bytes": 165867,
    "sha256": "5af386605ddfe06133f3dca022909049e53116002ed7f2d8c6e6c9083dee94d8",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "635": {
    "gloss": "EIGHT",
    "bytes": 357206,
    "sha256": "8e3470c90b8d3b7f5627ceb1ba92a25d935f15a54de118c140c97a18a7dd3816",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "641": {
    "gloss": "SEVEN",
    "bytes": 130710,
    "sha256": "5b03ff174edf92bd49fb0f770870a232c87a3ba185725093b370a345135b07fd",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
+  },
+  "656": {
+   "gloss": "YEARs",
+   "bytes": 259188,
+   "sha256": "6be8b988c4785151c9589177751c7ab9755fc8f0b8f89b9a6725368f5f09edac",
+   "verifiedOn": "2026-12-08"
+  },
+  "665": {
+   "gloss": "TUESDAY",
+   "bytes": 212697,
+   "sha256": "4fefdf0d43ff9524e52a78c88b88795b869d1ddacdfa3a91e0e5f0122d6b267c",
+   "verifiedOn": "2026-12-08"
+  },
+  "676": {
+   "gloss": "SUNDAY8",
+   "bytes": 292124,
+   "sha256": "31469efc79735d94987a5e527150df6f3f09d77e0aa97f566204fde694f9bdf6",
+   "verifiedOn": "2026-12-08"
+  },
+  "693": {
+   "gloss": "SUNDAYbdown",
+   "bytes": 253514,
+   "sha256": "9114f53f4e6e63ba8ce737d67857419d5a2446e116a1146d54880c51a9d0b563",
+   "verifiedOn": "2026-12-08"
+  },
+  "709": {
+   "gloss": "SLEEPo",
+   "bytes": 161683,
+   "sha256": "76e8b72bf6f5147104207bff7300cf802930d5dae842cd7e426724e876ca2f2a",
+   "verifiedOn": "2026-12-08"
+  },
+  "764": {
+   "gloss": "FATHERstr",
+   "bytes": 93450,
+   "sha256": "d4cdf1f00c22282d6f11e80c52541033eae5a3bc9294e4cef0cd15925790dd24",
+   "verifiedOn": "2026-12-08"
   },
   "828": {
    "gloss": "STUDENTneut",
    "bytes": 264390,
    "sha256": "bda4ae119439ea4463788b8990600e62e68ba9c9bac768de8904bf14eff2009b",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "833": {
    "gloss": "EXCUSE",
    "bytes": 360217,
    "sha256": "1e4b2412fed6e2beab25d6dad24c1c672d0066e530203b1e3522fc6d7429c979",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
+  },
+  "903": {
+   "gloss": "PINKp",
+   "bytes": 164924,
+   "sha256": "06db25e10aee27301847c1b1c102f50d6169dab438f5bfc7880cb633f21c0b30",
+   "verifiedOn": "2026-12-08"
   },
   "919": {
    "gloss": "POSS",
    "bytes": 168768,
    "sha256": "e1bc71e7772f71db2aa9e6ad3214086be3427ddabe38c80dd9d791b02ed51dfc",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
+  },
+  "989": {
+   "gloss": "PURPLE",
+   "bytes": 154192,
+   "sha256": "18300c5223f4de8ed9f2580a926d348e62bf850c8e1b67f2d12d18d676ee4e0f",
+   "verifiedOn": "2026-12-08"
+  },
+  "997": {
+   "gloss": "SATURDAY",
+   "bytes": 127789,
+   "sha256": "4f9ebeb8d0a0d36a190a9fed07a825053f2ccb58e47e5775948718220079ce90",
+   "verifiedOn": "2026-12-08"
+  },
+  "1095": {
+   "gloss": "SONb",
+   "bytes": 178689,
+   "sha256": "a3103c2aea87964b5a9fb3370eed529aea136279ea5adb6cdc8943bb0b908aff",
+   "verifiedOn": "2026-12-08"
+  },
+  "1177": {
+   "gloss": "TEA",
+   "bytes": 83155,
+   "sha256": "a83fc192f940976c1692b87c188e2adc1c3a9d88c169fcd06984779355003843",
+   "verifiedOn": "2026-12-08"
   },
   "1198": {
    "gloss": "THANK-YOU",
    "bytes": 154551,
    "sha256": "3714c0899d645d254aea234e87409489aecec100332109ec54f89f741b17f1aa",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
+  },
+  "1211": {
+   "gloss": "DAUGHTER",
+   "bytes": 300217,
+   "sha256": "8b9f4ae2ba1f955280d7a57d37fefe49f4fb7f78146434fcf5ad2a4377d2c7d7",
+   "verifiedOn": "2026-12-08"
   },
   "1216": {
    "gloss": "THREE",
    "bytes": 712681,
    "sha256": "eb1a71636aaa14279b6e234124113d731990273fd4d7d9bc06a6baa805712515",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
+  },
+  "1224": {
+   "gloss": "THURSDAYflick",
+   "bytes": 136568,
+   "sha256": "009e74ff023fc4756c7b79b918bc78e62fcd5cdf283b86d6fcbc4b97d1d4a6cf",
+   "verifiedOn": "2026-12-08"
+  },
+  "1228": {
+   "gloss": "THURSDAYh",
+   "bytes": 156376,
+   "sha256": "7b0d4e1b569c9446a49380f267262789c80cc9a1f5429c138fa81b15fbda6bed",
+   "verifiedOn": "2026-12-08"
+  },
+  "1229": {
+   "gloss": "THURSDAYth",
+   "bytes": 130866,
+   "sha256": "24e82da73fcf02e6b2f10b0deba8f16837e5203b6a524e7989b953256e897e57",
+   "verifiedOn": "2026-12-08"
+  },
+  "1233": {
+   "gloss": "TIME",
+   "bytes": 182337,
+   "sha256": "9fd8b94e87e9c21d1c9778dd1253f28f672a261ae512b85bc3bea13f271cd353",
+   "verifiedOn": "2026-12-08"
+  },
+  "1303": {
+   "gloss": "ELEVEN",
+   "bytes": 137555,
+   "sha256": "c08131d01b72923525f66d5bb7a155efd2ac15a8ee3507951c645a52a205cd2a",
+   "verifiedOn": "2026-12-08"
   },
   "1336": {
    "gloss": "TWO",
    "bytes": 563267,
    "sha256": "d15673e9d186fceee2473b84b86e4ca51095567c55face9dabe33088ba790c25",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
+  },
+  "1344": {
+   "gloss": "EXCITED",
+   "bytes": 188529,
+   "sha256": "60a4a8fe36fc9d466b98e3d851826ae07ff715d139de5341c4abe007b9b36794",
+   "verifiedOn": "2026-12-08"
+  },
+  "1379": {
+   "gloss": "FAMILYf",
+   "bytes": 177855,
+   "sha256": "19384259c7a87e70109423a0e2f699b01e5b3bd149bc94aa37f9f5360b73685b",
+   "verifiedOn": "2026-12-08"
   },
   "1405": {
    "gloss": "WAIT",
    "bytes": 258446,
    "sha256": "03af23c08b204e556c005fefd11c686b8ef283702b2f3e3824486e9a0cfade29",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
+  },
+  "1409": {
+   "gloss": "WANT",
+   "bytes": 76643,
+   "sha256": "8ce824dde838d8af698c6b489bc5ad09d2d4b53a3a78c5b846a5f4e5ec659328",
+   "verifiedOn": "2026-12-08"
+  },
+  "1414": {
+   "gloss": "WATER",
+   "bytes": 84582,
+   "sha256": "02dc628b978f666a697d81fa9b58d7f90ed407e2a70de016ba7e1749f3bd3efa",
+   "verifiedOn": "2026-12-08"
+  },
+  "1417": {
+   "gloss": "WEDNESDAY",
+   "bytes": 133984,
+   "sha256": "3253927c442bcf54ab709ab90f517db19bd7deebb4750db7c113d025ba025d51",
+   "verifiedOn": "2026-12-08"
+  },
+  "1418": {
+   "gloss": "WEEK",
+   "bytes": 98207,
+   "sha256": "8e31895613d5ec053b49e8d000dd5616d21dd1ea826729af0f5e277b5416506c",
+   "verifiedOn": "2026-12-08"
   },
   "1421": {
    "gloss": "WELCOMEw",
    "bytes": 65082,
    "sha256": "262fdd3be377742d6ce21be0bc84d34a57a1a6808c60d5e5d2fa9ee1f192b076",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "1425": {
    "gloss": "WHAT",
    "bytes": 177112,
    "sha256": "e9894ae363ffda6cadd31a3fd9e4ae8c8fc1f50f6e1d9a944c1b1cc94820105d",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
+  },
+  "1426": {
+   "gloss": "WHEN",
+   "bytes": 196193,
+   "sha256": "4b2e9a0039afe76023e9ad6844740ad4a3e60a8b65d5e6cd4846603970e90f54",
+   "verifiedOn": "2026-12-08"
   },
   "1427": {
    "gloss": "WHERE",
    "bytes": 173206,
    "sha256": "e4046b937156ee86c79b35e79251756fdde8d1169458e72a8a88e0efd8deddab",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
+  },
+  "1428": {
+   "gloss": "WHICH",
+   "bytes": 205971,
+   "sha256": "8a05fc378aaf6f1a64a639c17325f2cc78fb588bc0ce833a7bf9ba0d25c1b0f6",
+   "verifiedOn": "2026-12-08"
+  },
+  "1430": {
+   "gloss": "WHObent",
+   "bytes": 192438,
+   "sha256": "3ec3acb282dacda9077b16b350db454f9ee389b5d4bb6fd1b3b5cf00e4984d01",
+   "verifiedOn": "2026-12-08"
+  },
+  "1431": {
+   "gloss": "WHY",
+   "bytes": 196101,
+   "sha256": "ff132752d7062a45b2574ad390a8abd42a48d58db263e13a7c84bad4988373e6",
+   "verifiedOn": "2026-12-08"
+  },
+  "1434": {
+   "gloss": "WIFEth",
+   "bytes": 198430,
+   "sha256": "00724ffbc64e84cdb3f51bab1a15f10d5fa9f665f3446dd8ca63a38a57c030d1",
+   "verifiedOn": "2026-12-08"
+  },
+  "1443": {
+   "gloss": "WOMAN5",
+   "bytes": 163544,
+   "sha256": "6b4caabc116d30cc0e54eb60fa95a9fe6a877d1f8fff0c50303ca2f154972375",
+   "verifiedOn": "2026-12-08"
+  },
+  "1450": {
+   "gloss": "WORK",
+   "bytes": 209397,
+   "sha256": "7578c3aa43dc80ad466de1a6fa6b24aa7cabaa28afff60c2c4f3bd72c58f0741",
+   "verifiedOn": "2026-12-08"
+  },
+  "1456": {
+   "gloss": "FIFTEEN",
+   "bytes": 203728,
+   "sha256": "24df1d30945f31a85f75451bbb0289ae8047d48d1982e65f937054fa47aa487a",
+   "verifiedOn": "2026-12-08"
+  },
+  "1469": {
+   "gloss": "YEARi",
+   "bytes": 195253,
+   "sha256": "fe1cdd437e5641b7de765b621730daaa93c14d1da616fa5f265d28d3c5bfd1b8",
+   "verifiedOn": "2026-12-08"
+  },
+  "1470": {
+   "gloss": "YELLOW",
+   "bytes": 170287,
+   "sha256": "712c3cec23b39f59afef0723e09e481c33a86330520a3cbbf4d495f80375b94f",
+   "verifiedOn": "2026-12-08"
   },
   "1472": {
    "gloss": "YES",
    "bytes": 149865,
    "sha256": "bfdb429c8ff72ecad10f1fd39dde306b1a8589a5998cc50e8df95767a37d5986",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "1476": {
    "gloss": "WELCOMEb",
    "bytes": 156659,
    "sha256": "6045f9dd5af2d4e8ec958580de77b4d02a1575faea2aa0a14b84a378e1575672",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
+  },
+  "1567": {
+   "gloss": "NINETEENtwist",
+   "bytes": 105258,
+   "sha256": "b45293f7e34220cbbdf4985c0a2a5ac80fdc581516325fe3157fa2ba640fb505",
+   "verifiedOn": "2026-12-08"
+  },
+  "1568": {
+   "gloss": "NINETEENrub",
+   "bytes": 121864,
+   "sha256": "e66a40e3f81463fd53f85881101ee0b54f860718a4d72c941d6be0d210090f76",
+   "verifiedOn": "2026-12-08"
+  },
+  "1569": {
+   "gloss": "NINETEENrep",
+   "bytes": 134829,
+   "sha256": "771b19874e27d5843a023a9197d623a8a3f152fabd29d84f075de4596e5af46f",
+   "verifiedOn": "2026-12-08"
   },
   "1570": {
    "gloss": "NINE",
    "bytes": 105689,
    "sha256": "344cb1e3457b9efec115833f6653a38df1ea6d439057d103b09787e1718061c5",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
+  },
+  "1590": {
+   "gloss": "MOTHERstr",
+   "bytes": 127844,
+   "sha256": "8fb558a3562ad4b8d5f0d43223ba30bb0c5300fdb1fd2d6dba42356277b809fc",
+   "verifiedOn": "2026-12-08"
+  },
+  "1595": {
+   "gloss": "MONTH",
+   "bytes": 133328,
+   "sha256": "085e40ca203d5357bbcb76f94c9ba29de0797b2ab19d0eb226841d2ef5dd7924",
+   "verifiedOn": "2026-12-08"
+  },
+  "1597": {
+   "gloss": "MONDAY",
+   "bytes": 121232,
+   "sha256": "67780051fb5088c6559acdc8b90930192522bb330d0538f8a499ab75062bc5db",
+   "verifiedOn": "2026-12-08"
   },
   "1620": {
    "gloss": "MEET",
    "bytes": 144390,
    "sha256": "dd1f4f27ca9f69174f9f70c05e23c05a4e97a8fb18e793a2c1eefd922da467a7",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "1652": {
    "gloss": "LETTER-Z",
    "bytes": 131043,
    "sha256": "5fb75f878a17907fc1c260b53580c459e69df7d0206908955aca9fec7a46063e",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "1653": {
    "gloss": "LETTER-Y",
    "bytes": 126832,
    "sha256": "50c11108d30822daee7fac895ca2e6af5b9748b5509ded69dfc9877457f3ce99",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "1654": {
    "gloss": "LETTER-X",
    "bytes": 106864,
    "sha256": "7a41b058fa3c676c582792c14639344e0949d5b13e9d599c8725a2a3414b09f1",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "1655": {
    "gloss": "LETTER-W",
    "bytes": 119068,
    "sha256": "44c3d8ccc179a1dcd4c2ffaea338c6bd4a0516820d2984b88dd0ff6056ea85b6",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "1656": {
    "gloss": "LETTER-V",
    "bytes": 110641,
    "sha256": "eadfe8d9028b6063fcb4d7ed945c82c05083b5b28071d7545f7707753ae69106",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "1657": {
    "gloss": "LETTER-U",
    "bytes": 110058,
    "sha256": "189ffddbcd9529b5221303310d607a5490e998ffb8d1668662e8462a2aa40320",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "1658": {
    "gloss": "LETTER-T",
    "bytes": 106026,
    "sha256": "e8a985b1aedf870d7ea3c2f02f1db81910655ef0a2c35bf8210d232089e327ee",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "1659": {
    "gloss": "LETTER-S",
    "bytes": 111033,
    "sha256": "dd4e248837c90ba522d6b0d896e087f3645906f29d967d43314c35439d532a2f",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "1660": {
    "gloss": "LETTER-R",
    "bytes": 120706,
    "sha256": "62f257f8af64259f7fb2d149eabc4ca06997c285a34c57101a69f235fc9c4a2a",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "1661": {
    "gloss": "LETTER-Q",
    "bytes": 106636,
    "sha256": "d9c1ecb757c3748bba3873a741ce0778ec29f233c4b1c50cba10cf6d5179783c",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "1662": {
    "gloss": "LETTER-P",
    "bytes": 126108,
    "sha256": "388093fd7887e78dd5ae9ba3205d41f877910d165a3844c13625898df5eace8e",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "1663": {
    "gloss": "LETTER-O",
    "bytes": 118016,
    "sha256": "87eea1a6d744ad1083cb019f673b574118778188f4c13697a4d992c24b422105",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "1664": {
    "gloss": "LETTER-N",
    "bytes": 122272,
    "sha256": "aaaee0a20ccc7d421ab559fa5d6024fefced4f710c8aa85b96c72ad51499c1cc",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "1665": {
    "gloss": "LETTER-M",
    "bytes": 123892,
    "sha256": "3a76867271ec95c2eaf3b5cd81d175ec432f2494fed2db0389dd7981b1f5f581",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "1666": {
    "gloss": "LETTER-L",
    "bytes": 103905,
    "sha256": "a13a80aeabedd3968cdd69947517c75475984d6a63fd9be38bad9fe9e5b00437",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "1667": {
    "gloss": "LETTER-K",
    "bytes": 115033,
    "sha256": "f514a42bb2caf3f841750051c57a80a3d474f958ebd67bce27f04df8e1c6fdbd",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "1668": {
    "gloss": "LETTER-J",
    "bytes": 116459,
    "sha256": "b5596ae91c0be6ea8e2d17a6e3e56224dfc93a35ab5e7af9254a973fe3200d52",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "1669": {
    "gloss": "LETTER-H",
    "bytes": 92086,
    "sha256": "a1894956bb602a7803b91ea3234317cf36903398d3c9b055e7d2d7e4e1b33f45",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "1670": {
    "gloss": "LETTER-G",
    "bytes": 118946,
    "sha256": "075535b284309b94bfbbf5d10d99021fb4557a5744d93a7975e8769c0efacb08",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "1671": {
    "gloss": "LETTER-F",
    "bytes": 117005,
    "sha256": "9be177d4fcd4f5ea26051847f0ebfcbd0d5d74116ebb24f4bd0b43fac6b16e4e",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "1672": {
    "gloss": "LETTER-E",
    "bytes": 125337,
    "sha256": "d73241c50b408476e11a0956fd95a444f5b0682e044346d70483628290d10f0d",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "1673": {
    "gloss": "LETTER-C",
    "bytes": 109146,
    "sha256": "724b2022c372e12b6c1e9be58b9cfde044792ab34abfaa7dbb650812a824b8bb",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "1674": {
    "gloss": "LETTER-B",
    "bytes": 119256,
    "sha256": "427222cf8a4cfa618a6eb6bf71b3a5f19f3c95e9f2ba49accc256bdcda9ddde8",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "1688": {
    "gloss": "LATERb",
    "bytes": 157094,
    "sha256": "546a2342e080ae71bd780af16306d38a4e43b494ea00eec335e59c6a71e80790",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "1711": {
    "gloss": "IX_1",
    "bytes": 150455,
    "sha256": "f6661f6db3030933f1fac59b284269f9573c81536dafeedb00c5bde8591b4950",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "1712": {
    "gloss": "IX",
    "bytes": 117305,
    "sha256": "83566fef9475916d43ee4e585ce619afd76a9bb2cb4d73b2459eac17ee77c927",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "1751": {
    "gloss": "I",
    "bytes": 90611,
    "sha256": "76ea9177d789ec404a722c9d7083739eeb37ab0dc844df8aa7c6d5dc69268a14",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
+  },
+  "1753": {
+   "gloss": "HUSBANDb",
+   "bytes": 211708,
+   "sha256": "799024d861de8f7a5c4fdb72af3893882da06302fc7f829fc4dce3d1656e655f",
+   "verifiedOn": "2026-12-08"
   },
   "1773": {
    "gloss": "HEARING",
    "bytes": 121519,
    "sha256": "ca89f6a71699ada77ad0d224bb64ea5ae91201a2e49cbce6c83ec022fe123b4b",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
+  },
+  "1857": {
+   "gloss": "GRAY",
+   "bytes": 159526,
+   "sha256": "72ec85c53be30f5f84c993390822962cc9628e2692a30bf6ad35662b82fbb715",
+   "verifiedOn": "2026-12-08"
+  },
+  "1862": {
+   "gloss": "GRANDMOTHER",
+   "bytes": 140940,
+   "sha256": "56f47b414b64bac3a6992cdaa4dd0f6e16505c002d9bdd64b667ff5f8cdb20d9",
+   "verifiedOn": "2026-12-08"
+  },
+  "1863": {
+   "gloss": "GRANDFATHER",
+   "bytes": 131737,
+   "sha256": "96085b22479742fbebb7ebb2e41573a3c6f05f2fffdf8e582b540ba48d3dd903",
+   "verifiedOn": "2026-12-08"
+  },
+  "2035": {
+   "gloss": "COFFEE",
+   "bytes": 164604,
+   "sha256": "fed4f57a069b05c98f8a890240a8386334089cc1b4ce60b03659bfcb37c4ddef",
+   "verifiedOn": "2026-12-08"
+  },
+  "2072": {
+   "gloss": "APPLEck",
+   "bytes": 140876,
+   "sha256": "19dda829d10f9ec7692969f07fb6a99ede1fc29515f8f7809b277116600205f0",
+   "verifiedOn": "2026-12-08"
+  },
+  "2073": {
+   "gloss": "APPLEa",
+   "bytes": 144672,
+   "sha256": "a6ee3d4c46999ed82b170f838766e422c3e4964a61e90169f028d6c001fe35f1",
+   "verifiedOn": "2026-12-08"
+  },
+  "2089": {
+   "gloss": "BANANAix",
+   "bytes": 121575,
+   "sha256": "5e2132ed2fdb6d90e80b91417c677659ae19d440466084a9b2616fa5c69d0d7d",
+   "verifiedOn": "2026-12-08"
   },
   "2154": {
    "gloss": "POSS_1",
    "bytes": 143636,
    "sha256": "8fa5050e54982aedd1dea9c8dbeba6249782891662b316e62cef369bb315155c",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
+  },
+  "2219": {
+   "gloss": "HELPb",
+   "bytes": 70795,
+   "sha256": "64c1cfe853c5afe71b9ee53ad68b4fb5b1bf456c614bafa491d5a94e8f8d1f54",
+   "verifiedOn": "2026-12-08"
+  },
+  "2236": {
+   "gloss": "WHOflex",
+   "bytes": 183097,
+   "sha256": "ae74c7337169bee216c8957f1e38dbb165c1468b4a0f89e39fd5c7738d28b714",
+   "verifiedOn": "2026-12-08"
+  },
+  "2237": {
+   "gloss": "WIFEb",
+   "bytes": 219954,
+   "sha256": "464e8a721ef7656410e8a3e8a2b1e8c2ba7d3d83b8c0a20778ac4b40236d967b",
+   "verifiedOn": "2026-12-08"
+  },
+  "2286": {
+   "gloss": "TWELVE",
+   "bytes": 3581352,
+   "sha256": "076db773dae2a1044f08d08bf3a973586dc9fc0bf783e8ab9268e7985795a1d6",
+   "verifiedOn": "2026-12-08"
+  },
+  "2294": {
+   "gloss": "SONo",
+   "bytes": 189637,
+   "sha256": "676f9bd4d7aef9effefed24b1925e61472f77dceb56dee3219577568f290217f",
+   "verifiedOn": "2026-12-08"
+  },
+  "2300": {
+   "gloss": "TWENTYneut",
+   "bytes": 199771,
+   "sha256": "d4329434f20bd31b6a4c4327e2df4f89d824d46601bda7af52e36d9b93a5a42b",
+   "verifiedOn": "2026-12-08"
+  },
+  "2383": {
+   "gloss": "FOURTEEN",
+   "bytes": 86157,
+   "sha256": "94b1a1d3dffdaaddc009f330dbcf7ea02fc01c564b8a33cc7f47b0a6edefc9f3",
+   "verifiedOn": "2026-12-08"
+  },
+  "2401": {
+   "gloss": "PINKthree",
+   "bytes": 1086954,
+   "sha256": "ea82c5f059490871090a575eb1de6ea0b585776b77674a05872f3320b375b4ee",
+   "verifiedOn": "2026-12-08"
+  },
+  "2510": {
+   "gloss": "THIRTEEN",
+   "bytes": 204094,
+   "sha256": "ab8acd60684cc4f884ff879477e8094e2befae6ce6c64f2e66d092d7502152b7",
+   "verifiedOn": "2026-12-08"
+  },
+  "2511": {
+   "gloss": "SIXTEENrep",
+   "bytes": 218900,
+   "sha256": "984a316df47ee502c5806a7cb093ae2f2b470f3d9685383aa103e0f85041157a",
+   "verifiedOn": "2026-12-08"
+  },
+  "2512": {
+   "gloss": "EIGHTEENrep",
+   "bytes": 214188,
+   "sha256": "2f78db9034e6e7858a5239bbd43d7a2a8599dfc127e190bd55997ab765fe5018",
+   "verifiedOn": "2026-12-08"
+  },
+  "2520": {
+   "gloss": "SEVENTEENrep",
+   "bytes": 128108,
+   "sha256": "8b72bbf31ac1be4c9dd6710e8589a30db22fa2076fbb0775273f6a4587a7630e",
+   "verifiedOn": "2026-12-08"
+  },
+  "2542": {
+   "gloss": "HOW-MANY",
+   "bytes": 93844,
+   "sha256": "2a9117b05233210fba67dd5e23ad8fd89336679b73c5e54258a6dac43efe94e5",
+   "verifiedOn": "2026-12-08"
+  },
+  "2788": {
+   "gloss": "SUNDAYbup",
+   "bytes": 298809,
+   "sha256": "b2cd6fee05f0168b6c27e780e77088204ce9269c4e9fd25ffee8d5a41e4c4902",
+   "verifiedOn": "2026-12-08"
+  },
+  "2906": {
+   "gloss": "MILKsym",
+   "bytes": 82861,
+   "sha256": "122dc2e9e0d0b58ed4d19192938e3aa836dfa9d514dd2c3c79688c5acea827fd",
+   "verifiedOn": "2026-12-08"
+  },
+  "2962": {
+   "gloss": "SISTERix",
+   "bytes": 64929,
+   "sha256": "acbcba523f3bd5a989eefcdb2acbe379a4882863dcd564466f3299e166157db9",
+   "verifiedOn": "2026-12-08"
+  },
+  "3013": {
+   "gloss": "BROTHERth",
+   "bytes": 80310,
+   "sha256": "5ab7abe2f5240af204f25b6f81cffa207e2423a2c7eb9842c8f62547db4ded67",
+   "verifiedOn": "2026-12-08"
+  },
+  "3063": {
+   "gloss": "LOVEb",
+   "bytes": 104153,
+   "sha256": "3e282aaf28e9c644b9b35242e9421dc38f79fe304ad59b30e31b659492276d6e",
+   "verifiedOn": "2026-12-08"
+  },
+  "3093": {
+   "gloss": "SEVENTEENtwist",
+   "bytes": 142730,
+   "sha256": "460f9e21b70a93c35994d338acbc351d779f3afec9eb810c8340ed88f6478895",
+   "verifiedOn": "2026-12-08"
+  },
+  "3094": {
+   "gloss": "SEVENTEENrub",
+   "bytes": 123886,
+   "sha256": "eb3b83618d8eb97212087fc73d5cd82d0427873f98de23f9f00fd94695df3997",
+   "verifiedOn": "2026-12-08"
+  },
+  "3095": {
+   "gloss": "SIXTEENrub",
+   "bytes": 118526,
+   "sha256": "989cfe3d6e1888ad20fa00f8bafa110aabfd064f132d0c69e453308ab169edae",
+   "verifiedOn": "2026-12-08"
+  },
+  "3096": {
+   "gloss": "SIXTEENtwist",
+   "bytes": 134165,
+   "sha256": "197a0b3259aaa2cc2f96cb4bde1f683685c76c0f6909d24a6dc1d3c5f1375efc",
+   "verifiedOn": "2026-12-08"
   },
   "3168": {
    "gloss": "KNOWb",
    "bytes": 664110,
    "sha256": "1033be5825dd3e18b3dd7b7a704d2d64dbaedee6712cfc5958d3aea24ab204de",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "3434": {
    "gloss": "DON'T-KNOWsym",
    "bytes": 85315,
    "sha256": "89c2c087868af6191f0282ed699a9ee6574716106c8369f44527de1c1c502f94",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
+  },
+  "3449": {
+   "gloss": "SLEEPb",
+   "bytes": 49893,
+   "sha256": "94f96e16724470f3190a285317f004bf2902942821356616b24422899e46b2f5",
+   "verifiedOn": "2026-12-08"
+  },
+  "3732": {
+   "gloss": "DAYup",
+   "bytes": 609955,
+   "sha256": "5f8d185303cf827c7134f98560c26bae649d32b35752193714139528bb586929",
+   "verifiedOn": "2026-12-08"
   },
   "3822": {
    "gloss": "FINEstr",
    "bytes": 1097038,
    "sha256": "0fa6223eee7b7488c7a064f7f8e04988de97d291ba0abc3aa934d80b3a239202",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
+  },
+  "4210": {
+   "gloss": "YEARrot",
+   "bytes": 540337,
+   "sha256": "ec8c030c1db415b0bf7a654a1f261d8d8caac1282876cf732c294290d08c23b2",
+   "verifiedOn": "2026-12-08"
   },
   "4684": {
    "gloss": "DEAFup",
    "bytes": 536218,
    "sha256": "f5b536ad988c07238363fde1fc7dc5d08f2d18e17ba5c8199468565e489cbac9",
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   }
  },
  "links": {
   "https://nad.org/knowledge-hub/american-sign-language/": {
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "https://en.wikipedia.org/wiki/American_Sign_Language": {
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "https://en.wikipedia.org/wiki/Deaf_culture": {
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
+  },
+  "https://en.wikipedia.org/wiki/American_Sign_Language_grammar": {
+   "verifiedOn": "2026-12-08"
+  },
+  "https://en.wikipedia.org/wiki/History_of_American_Sign_Language": {
+   "verifiedOn": "2026-12-08"
+  },
+  "https://en.wikipedia.org/wiki/Gallaudet_University": {
+   "verifiedOn": "2026-12-08"
   },
   "https://www.lifeprint.com/": {
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "https://aslsignbank.com/": {
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   },
   "https://aslsignbank.com/about/conditions/": {
-   "verifiedOn": "2026-12-07"
+   "verifiedOn": "2026-12-08"
   }
  }
 };

@@ -64,7 +64,7 @@ export const asl = {
   // Pack-specific app text. Rich text: strings, { b } for bold, { a, href } for links.
   ui: {
     lessonsIntro: 'Each lesson opens with why it matters, shows every sign in a short, clear video from ASL Signbank (a research dictionary), then feeds the signs into a short daily practice loop.',
-    pathIntro: 'The lessons go from the most useful everyday signs onwards. Every sign video comes from ASL Signbank. Go in order; the culture lesson can be done any time.',
+    pathIntro: 'The lessons go from the most useful everyday signs onwards. Every sign video comes from ASL Signbank. Go in order; the culture lessons can be done any time.',
     pathFooter: "Every new lesson uses verified ASL Signbank videos, checked before it's added.",
     community: [
       "This app is a practice companion. Signing with Deaf people is how ASL really becomes yours. For a full, free course by a Deaf teacher, try Lifeprint's ASL University. When you're ready, look for a Deaf-led ASL class (many are online). ",

@@ -6,7 +6,8 @@ A browser-first, offline, installable (PWA) app for learning a sign language fro
 - 2026-12-07: first chose **ISL** and M1 was built on ISLRTC videos. Same day the user switched: **ASL first, ISL later**. The ISL pack stays in `src/packs/isl/` (tested, not shown); don't build a language switcher until asked.
 - 2026-12-07: **ASL M1 built**: lessons start, culture, greetings, polite, alphabet A–M, alphabet N–Z, introductions, numbers 1–10 (44 signs + 26 letters, 78 ASL Signbank videos verified and shipped), offline videos, letter-by-letter fingerspelling unlock. Not committed yet: waiting for the user's OK on the GitHub repo (name/description/topics, public + MIT code, CC BY-NC-SA videos).
 - 2026-12-08: repo created and pushed (`rohi-s/sign-practice`, public, MIT code). **M2 committed**: Mirror round + recordings. **GitHub Pages** live at https://rohi-s.github.io/sign-practice/ via `.github/workflows/pages.yml` (npm ci → test → build → deploy on every push to main).
-- Next milestones: **M3** MediaPipe hand tracking (framing, steadiness, letter match vs the user's OWN saved samples) · **M4** more ASL topics (numbers 11–100/money/time, family, wh-questions, food/routine, feelings/colours, sentences/negation/space) and **phrases/conversations only from a real source** · **M5** polish, Hinglish everywhere.
+- 2026-12-08: **M4 (part 1)**: 12 more lessons (questions, family, people, numbers 11–20, time, days, food, wants/likes, feelings, colours, daily life, culture: Deaf history) → 20 lessons, 143 signs + 26 letters. Signbank has no phrase/sentence videos (checked), so phrases still wait for a real source. Quiz choices come from the same lesson first.
+- Next milestones: **M3** MediaPipe hand tracking (framing, steadiness, letter match vs the user's OWN saved samples) · **M4 (rest)** numbers 21–100/money/clock time, places/travel, describing words, sentences/negation/space and **phrases/conversations only from a real source** · **M5** polish, Hinglish everywhere.
 
 ## The user
 - English + Hindi. Plain words. **Reply in plain English in chat** (no Hinglish in replies); Hinglish belongs in the app (every lesson has `whyHinglish`; Settings toggle).
@@ -44,7 +45,7 @@ A browser-first, offline, installable (PWA) app for learning a sign language fro
 ## Commands
 - `npm test`: core + pack tests (also pass under `TZ=Asia/Kolkata` / `TZ=America/New_York`).
 - `npm run verify:asl`: re-check all Signbank entries + links, (re)download changed videos (network; polite, one at a time); commit the updated `verified.js`, media and `ATTRIBUTION.md`. `npm run verify:isl` for the dormant ISL pack.
-- `node scripts/signbank.mjs "^word$"`: find Signbank entries (gloss id, ID gloss, keywords, video).
+- `node scripts/signbank.mjs "^word$"`: find Signbank entries (gloss id, ID gloss, keywords, video). `searchGloss("^WEEK[a-z0-9]*$")` searches by ID gloss (variants have lowercase suffixes: `MOTHERwig`, `MOTHERstr`). When a sign has several Signbank variants, include them all as versions (learn the first, recognise the others).
 - `npm run build`, then `npm run check:browser`: headless Firefox (`puppeteer-core`, system `/usr/bin/firefox`, WebDriver BiDi) drives the built app: first visit, Hinglish, self-checks, video plays from a blob + 0.5× + credit link, practice round saved, fingerspelling A–M only + speed-up + letter videos, Mirror round with Firefox's fake camera (record, keep, IndexedDB, rating, recordings page), quiz hides gloss, demo isolation, every page, service worker, save all videos, then **stops the server and plays a saved video offline**. Fails on any page error.
 - `npm run screenshots`: same + `docs/screenshots/*.png` from demo data (real Signbank frames are fine: CC BY-NC-SA, credited in README).
 

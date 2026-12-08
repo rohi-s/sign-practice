@@ -14,7 +14,7 @@ A personal, browser-based app for learning **American Sign Language (ASL)** from
 
 ## What's in it
 
-- **Lesson path**, in order of everyday usefulness: how a sign works, Deaf culture and etiquette, greetings, polite words and "please repeat", the alphabet (A–M, then N–Z), introducing yourself, numbers 1–10. More lessons are on the way.
+- **Lesson path** of 20 lessons and about 170 signs, in order of everyday usefulness: how a sign works, greetings, polite words and "please repeat", the alphabet (A–M, then N–Z), introducing yourself, numbers 1–20, questions, family, people, time and days of the week, food and drink, wants and likes, feelings, colours and daily life, plus a culture track (Deaf culture and etiquette, Deaf history and community). More lessons are on the way.
   - Every lesson opens with **"Why learn this?"**, with an optional Hinglish version.
   - Then you watch each sign (at 0.5×, 0.75× or full speed) and read some short study notes.
   - Theory is kept apart under an optional **Extra** section.

@@ -8,6 +8,15 @@ import { makeRng, weightedPick } from '../../core/rng.js';
 
 const meaningOf = (id) => signById[id].meaning.en;
 
+function choicePool(answer, pool) {
+  const lesson = lessonOfSign(pack, answer);
+  const sameLesson = pool.filter((id) => lessonOfSign(pack, id) === lesson);
+  if (sameLesson.length >= 4) return sameLesson;
+  const isLetter = (id) => Boolean(signById[id].letter);
+  const sameKind = pool.filter((id) => isLetter(id) === isLetter(answer));
+  return sameKind.length >= 4 ? sameKind : pool;
+}
+
 export default function QuizRound({ onResult, onEnd }) {
   const { state, update } = useApp();
   const rng = useMemo(() => makeRng((Date.now() ^ 0x5bd1e995) >>> 0), []);
@@ -27,10 +36,9 @@ export default function QuizRound({ onResult, onEnd }) {
       rng,
     );
     if (!answer) return null;
-    // Letters are asked among letters and words among words (when there are enough), so the answer isn't obvious.
-    const isLetter = (id) => Boolean(signById[id].letter);
-    const same = pool.filter((id) => isLetter(id) === isLetter(answer));
-    const question = makeQuestion(answer, same.length >= 4 ? same : pool, meaningOf, rng);
+    // Choices come from the same lesson when possible (numbers among numbers, colours among colours),
+    // else letters among letters and words among words, so the answer isn't obvious.
+    const question = makeQuestion(answer, choicePool(answer, pool), meaningOf, rng);
     if (!question) return null;
     const refs = signById[answer].refs;
     return { ...question, ref: refs[Math.floor(rng() * refs.length)] }; // any published version

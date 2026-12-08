@@ -43,6 +43,13 @@ export async function search(translationRegex) {
   return m ? m[1].split(',').map((s) => s.trim()).filter(Boolean).map(Number) : [];
 }
 
+/** Gloss ids whose ID gloss matches a regex, e.g. "^WEEK[a-z0-9]*$" (variants have lowercase suffixes). */
+export async function searchGloss(glossRegex) {
+  const h = await getText(`${SIGNBANK}/signs/search/?search=${encodeURIComponent(glossRegex)}`);
+  const m = h.match(/objects_on_this_page = \[([^\]]*)\]/);
+  return m ? m[1].split(',').map((s) => s.trim()).filter(Boolean).map(Number) : [];
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   for (const q of process.argv.slice(2)) {
     const ids = await search(q);

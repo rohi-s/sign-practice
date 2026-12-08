@@ -229,7 +229,7 @@ try {
   log('Demo mode never touches saved progress');
 
   step = 'pages render';
-  for (const [hash, needle] of [['#/path', 'From zero to conversation'], ['#/signs', 'thank you'], ['#/sign/deaf', 'Version 3'], ['#/progress', 'Weekly goal'], ['#/settings', 'Sources and credits'], ['#/recordings', 'Your recordings']]) {
+  for (const [hash, needle] of [['#/path', 'Deaf history and community'], ['#/lesson/numbers-11-20', 'Numbers 11–20'], ['#/sign/thursday', 'Version 3'], ['#/signs', 'thank you'], ['#/sign/deaf', 'Version 3'], ['#/progress', 'Weekly goal'], ['#/settings', 'Sources and credits'], ['#/recordings', 'Your recordings']]) {
     await go(demo, hash, '?demo');
     await expectText(demo, needle);
   }

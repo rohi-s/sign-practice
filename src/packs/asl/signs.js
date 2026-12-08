@@ -60,7 +60,128 @@ export const signs = [
   { id: 'eight', gloss: 'EIGHT', en: '8 (eight)', hi: 'aath', match: 'eight', sb: [[635, 'EIGHT']] },
   { id: 'nine', gloss: 'NINE', en: '9 (nine)', hi: 'nau', match: 'nine', sb: [[1570, 'NINE']] },
   { id: 'ten', gloss: 'TEN', en: '10 (ten)', hi: 'das', match: 'ten', sb: [[612, 'TEN']] },
+  // Questions
+  { id: 'who', gloss: 'WHO', en: 'who', hi: 'kaun', match: 'who', sb: [[1430, 'WHObent'], [2236, 'WHOflex']] },
+  { id: 'when', gloss: 'WHEN', en: 'when', hi: 'kab', match: 'when', sb: [[1426, 'WHEN']] },
+  { id: 'why', gloss: 'WHY', en: 'why', hi: 'kyon', match: 'why', sb: [[1431, 'WHY']] },
+  { id: 'which', gloss: 'WHICH', en: 'which', hi: 'kaunsa', match: 'which', sb: [[1428, 'WHICH']] },
+  { id: 'how-many', gloss: 'HOW-MANY', en: 'how many, how much', hi: 'kitne / kitna', match: 'how many', sb: [[2542, 'HOW-MANY']] },
+
+  // Family
+  { id: 'family', gloss: 'FAMILY', en: 'family', hi: 'parivaar', match: 'family', sb: [[1379, 'FAMILYf']] },
+  { id: 'mother', gloss: 'MOTHER', en: 'mother, mom', hi: 'maa / mummy', match: 'mother', sb: [[509, 'MOTHERwig'], [1590, 'MOTHERstr']] },
+  { id: 'father', gloss: 'FATHER', en: 'father, dad', hi: 'pita / papa', match: 'father', sb: [[452, 'FATHERwig'], [764, 'FATHERstr']] },
+  { id: 'sister', gloss: 'SISTER', en: 'sister', hi: 'behen', match: 'sister', sb: [[260, 'SISTERth'], [2962, 'SISTERix']] },
+  { id: 'brother', gloss: 'BROTHER', en: 'brother', hi: 'bhai', match: 'brother', sb: [[52, 'BROTHERix'], [3013, 'BROTHERth']] },
+  { id: 'baby', gloss: 'BABY', en: 'baby', hi: 'baccha (shishu)', match: 'baby', sb: [[407, 'BABY']] },
+  { id: 'child', gloss: 'CHILD', en: 'child, kid', hi: 'baccha', match: 'child', sb: [[75, 'CHILD']] },
+  { id: 'son', gloss: 'SON', en: 'son', hi: 'beta', match: 'son', sb: [[1095, 'SONb'], [2294, 'SONo']] },
+  { id: 'daughter', gloss: 'DAUGHTER', en: 'daughter', hi: 'beti', match: 'daughter', sb: [[1211, 'DAUGHTER']] },
+  { id: 'grandmother', gloss: 'GRANDMOTHER', en: 'grandmother', hi: 'daadi / naani', match: 'grandmother', sb: [[1862, 'GRANDMOTHER']] },
+  { id: 'grandfather', gloss: 'GRANDFATHER', en: 'grandfather', hi: 'daada / naana', match: 'grandfather', sb: [[1863, 'GRANDFATHER']] },
+  { id: 'husband', gloss: 'HUSBAND', en: 'husband', hi: 'pati', match: 'husband', sb: [[1753, 'HUSBANDb']] },
+  { id: 'wife', gloss: 'WIFE', en: 'wife', hi: 'patni', match: 'wife', sb: [[1434, 'WIFEth'], [2237, 'WIFEb']] },
+
+  // People
+  { id: 'friend', gloss: 'FRIEND', en: 'friend', hi: 'dost', match: 'friend', sb: [[462, 'FRIEND']] },
+  { id: 'man', gloss: 'MAN', en: 'man', hi: 'aadmi', match: 'man', sb: [[503, 'MAN5']] },
+  { id: 'woman', gloss: 'WOMAN', en: 'woman', hi: 'aurat / mahila', match: 'woman', sb: [[1443, 'WOMAN5']] },
+  { id: 'boy', gloss: 'BOY', en: 'boy', hi: 'ladka', match: 'boy', sb: [[377, 'BOY']] },
+  { id: 'girl', gloss: 'GIRL', en: 'girl', hi: 'ladki', match: 'girl', sb: [[465, 'GIRL']] },
+  { id: 'people', gloss: 'PEOPLE', en: 'people', hi: 'log', match: 'people', sb: [[570, 'PEOPLEdis']] },
+
+  // Numbers 11–20
+  { id: 'eleven', gloss: 'ELEVEN', en: '11 (eleven)', hi: 'gyaarah', match: 'eleven', sb: [[1303, 'ELEVEN']] },
+  { id: 'twelve', gloss: 'TWELVE', en: '12 (twelve)', hi: 'baarah', match: 'twelve', sb: [[2286, 'TWELVE']] },
+  { id: 'thirteen', gloss: 'THIRTEEN', en: '13 (thirteen)', hi: 'terah', match: 'thirteen', sb: [[2510, 'THIRTEEN']] },
+  { id: 'fourteen', gloss: 'FOURTEEN', en: '14 (fourteen)', hi: 'chaudah', match: 'fourteen', sb: [[2383, 'FOURTEEN']] },
+  { id: 'fifteen', gloss: 'FIFTEEN', en: '15 (fifteen)', hi: 'pandrah', match: 'fifteen', sb: [[1456, 'FIFTEEN']] },
+  { id: 'sixteen', gloss: 'SIXTEEN', en: '16 (sixteen)', hi: 'solah', match: 'sixteen', sb: [[2511, 'SIXTEENrep'], [3095, 'SIXTEENrub'], [3096, 'SIXTEENtwist']] },
+  { id: 'seventeen', gloss: 'SEVENTEEN', en: '17 (seventeen)', hi: 'satrah', match: 'seventeen', sb: [[2520, 'SEVENTEENrep'], [3094, 'SEVENTEENrub'], [3093, 'SEVENTEENtwist']] },
+  { id: 'eighteen', gloss: 'EIGHTEEN', en: '18 (eighteen)', hi: 'athaarah', match: 'eighteen', sb: [[2512, 'EIGHTEENrep']] },
+  { id: 'nineteen', gloss: 'NINETEEN', en: '19 (nineteen)', hi: 'unnees', match: 'nineteen', sb: [[1569, 'NINETEENrep'], [1568, 'NINETEENrub'], [1567, 'NINETEENtwist']] },
+  { id: 'twenty', gloss: 'TWENTY', en: '20 (twenty)', hi: 'bees', match: 'twenty', sb: [[2300, 'TWENTYneut']] },
+
+  // Time
+  { id: 'time', gloss: 'TIME', en: 'time (clock time)', hi: 'samay / time', match: 'time', sb: [[1233, 'TIME']] },
+  { id: 'now', gloss: 'NOW', en: 'now', hi: 'abhi', match: 'now', sb: [[517, 'NOW']] },
+  { id: 'today', gloss: 'TODAY', en: 'today', hi: 'aaj', match: 'today', sb: [[299, 'TODAY']] },
+  { id: 'tomorrow', gloss: 'TOMORROW', en: 'tomorrow', hi: 'kal (aane wala)', match: 'tomorrow', sb: [[301, 'TOMORROW']] },
+  { id: 'yesterday', gloss: 'YESTERDAY', en: 'yesterday', hi: 'kal (beeta hua)', match: 'yesterday', sb: [[327, 'YESTERDAYth'], [328, 'YESTERDAYy']] },
+  { id: 'day', gloss: 'DAY', en: 'day', hi: 'din', match: 'day', sb: [[102, 'DAYdown'], [3732, 'DAYup']] },
+  { id: 'week', gloss: 'WEEK', en: 'week', hi: 'hafta', match: 'week', sb: [[1418, 'WEEK']] },
+  { id: 'month', gloss: 'MONTH', en: 'month', hi: 'mahina', match: 'month', sb: [[1595, 'MONTH']] },
+  { id: 'year', gloss: 'YEAR', en: 'year', hi: 'saal', match: 'year', sb: [[656, 'YEARs'], [1469, 'YEARi'], [4210, 'YEARrot']] },
+  { id: 'afternoon', gloss: 'AFTERNOON', en: 'afternoon', hi: 'dopahar', match: 'afternoon', sb: [[6, 'AFTERNOON']] },
+
+  // Days of the week
+  { id: 'monday', gloss: 'MONDAY', en: 'Monday', hi: 'somvaar', match: 'monday', sb: [[1597, 'MONDAY']] },
+  { id: 'tuesday', gloss: 'TUESDAY', en: 'Tuesday', hi: 'mangalvaar', match: 'tuesday', sb: [[665, 'TUESDAY']] },
+  { id: 'wednesday', gloss: 'WEDNESDAY', en: 'Wednesday', hi: 'budhvaar', match: 'wednesday', sb: [[1417, 'WEDNESDAY']] },
+  { id: 'thursday', gloss: 'THURSDAY', en: 'Thursday', hi: 'guruvaar', match: 'thursday', sb: [[1228, 'THURSDAYh'], [1224, 'THURSDAYflick'], [1229, 'THURSDAYth']] },
+  { id: 'friday', gloss: 'FRIDAY', en: 'Friday', hi: 'shukravaar', match: 'friday', sb: [[558, 'FRIDAY']] },
+  { id: 'saturday', gloss: 'SATURDAY', en: 'Saturday', hi: 'shanivaar', match: 'saturday', sb: [[997, 'SATURDAY']] },
+  { id: 'sunday', gloss: 'SUNDAY', en: 'Sunday', hi: 'ravivaar', match: 'sunday', sb: [[693, 'SUNDAYbdown'], [2788, 'SUNDAYbup'], [676, 'SUNDAY8']] },
+
+  // Food and drink
+  { id: 'eat', gloss: 'EAT', en: 'eat, food', hi: 'khaana', match: 'eat', sb: [[399, 'EAT']] },
+  { id: 'drink', gloss: 'DRINK', en: 'drink', hi: 'peena', match: 'drink', sb: [[119, 'DRINKc']] },
+  { id: 'water', gloss: 'WATER', en: 'water', hi: 'paani', match: 'water', sb: [[1414, 'WATER']] },
+  { id: 'hungry', gloss: 'HUNGRY (DESIRE)', en: 'hungry', hi: 'bhookh lagna', match: 'hungry', sb: [[488, 'DESIRE']] },
+  { id: 'thirsty', gloss: 'THIRSTY', en: 'thirsty', hi: 'pyaas lagna', match: 'thirsty', sb: [[293, 'THIRSTY']] },
+  { id: 'milk', gloss: 'MILK', en: 'milk', hi: 'doodh', match: 'milk', sb: [[506, 'MILKasym'], [2906, 'MILKsym']] },
+  { id: 'tea', gloss: 'TEA', en: 'tea', hi: 'chai', match: 'tea', sb: [[1177, 'TEA']] },
+  { id: 'coffee', gloss: 'COFFEE', en: 'coffee', hi: 'coffee', match: 'coffee', sb: [[2035, 'COFFEE']] },
+  { id: 'apple', gloss: 'APPLE', en: 'apple', hi: 'seb', match: 'apple', sb: [[406, 'APPLEx'], [2072, 'APPLEck'], [2073, 'APPLEa']] },
+  { id: 'banana', gloss: 'BANANA', en: 'banana', hi: 'kela', match: 'banana', sb: [[392, 'BANANAfull'], [2089, 'BANANAix']] },
+  { id: 'egg', gloss: 'EGG', en: 'egg', hi: 'anda', match: 'egg', sb: [[447, 'EGG']] },
+
+  // Wants and likes
+  { id: 'want', gloss: 'WANT', en: 'want', hi: 'chahna', match: 'want', sb: [[1409, 'WANT']] },
+  { id: 'dont-want', gloss: "DON'T-WANT", en: "don't want", hi: 'nahi chahiye', match: "don't want", sb: [[442, "DON'T-WANT"]] },
+  { id: 'like', gloss: 'LIKE', en: 'like', hi: 'pasand', match: 'like', sb: [[498, 'LIKE']] },
+  { id: 'dont-like', gloss: "DON'T-LIKE", en: "don't like", hi: 'pasand nahi', match: "don't like", sb: [[114, "DON'T-LIKE"]] },
+  { id: 'more', gloss: 'MORE', en: 'more', hi: 'aur', match: 'more', sb: [[508, 'MORE']] },
+  { id: 'finish', gloss: 'FINISH', en: 'finished, done', hi: 'khatam / ho gaya', match: 'finish', sb: [[456, 'FINISH']] },
+
+  // Feelings
+  { id: 'happy', gloss: 'HAPPY', en: 'happy', hi: 'khush', match: 'happy', sb: [[476, 'HAPPY']] },
+  { id: 'sad', gloss: 'SAD', en: 'sad', hi: 'udaas / dukhi', match: 'sad', sb: [[245, 'SAD']] },
+  { id: 'angry', gloss: 'ANGRY', en: 'angry', hi: 'gussa', match: 'angry', sb: [[15, 'ANGRY']] },
+  { id: 'tired', gloss: 'TIRED', en: 'tired', hi: 'thaka hua', match: 'tired', sb: [[297, 'TIRED']] },
+  { id: 'sick', gloss: 'SICK', en: 'sick, ill', hi: 'beemaar', match: 'sick', sb: [[255, 'SICKstr']] },
+  { id: 'excited', gloss: 'EXCITED', en: 'excited', hi: 'utsahit / excited', match: 'excited', sb: [[1344, 'EXCITED']] },
+  { id: 'scared', gloss: 'SCARED', en: 'scared, afraid', hi: 'dara hua', match: 'scared', sb: [[246, 'SCARED5']] },
+  { id: 'love', gloss: 'LOVE', en: 'love', hi: 'pyaar', match: 'love', sb: [[179, 'LOVEs'], [3063, 'LOVEb']] },
+  { id: 'bad', gloss: 'BAD', en: 'bad', hi: 'bura', match: 'bad', sb: [[29, 'BAD']] },
+  { id: 'hot', gloss: 'HOT', en: 'hot', hi: 'garam', match: 'hot', sb: [[485, 'HOT']] },
+  { id: 'cold', gloss: 'COLD', en: 'cold', hi: 'thanda', match: 'cold', sb: [[432, 'COLD']] },
+
+  // Colours
+  { id: 'color', gloss: 'COLOR', en: 'colour', hi: 'rang', match: 'color', sb: [[433, 'COLOR']] },
+  { id: 'red', gloss: 'RED', en: 'red', hi: 'laal', match: 'red', sb: [[531, 'RED']] },
+  { id: 'blue', gloss: 'BLUE', en: 'blue', hi: 'neela', match: 'blue', sb: [[417, 'BLUE']] },
+  { id: 'green', gloss: 'GREEN', en: 'green', hi: 'hara', match: 'green', sb: [[475, 'GREEN']] },
+  { id: 'yellow', gloss: 'YELLOW', en: 'yellow', hi: 'peela', match: 'yellow', sb: [[1470, 'YELLOW']] },
+  { id: 'black', gloss: 'BLACK', en: 'black', hi: 'kaala', match: 'black', sb: [[415, 'BLACK']] },
+  { id: 'white', gloss: 'WHITE', en: 'white', hi: 'safed', match: 'white', sb: [[568, 'WHITE']] },
+  { id: 'orange', gloss: 'ORANGE', en: 'orange (colour, fruit)', hi: 'narangi / santra', match: 'orange', sb: [[521, 'ORANGE']] },
+  { id: 'pink', gloss: 'PINK', en: 'pink', hi: 'gulaabi', match: 'pink', sb: [[903, 'PINKp'], [2401, 'PINKthree']] },
+  { id: 'purple', gloss: 'PURPLE', en: 'purple', hi: 'baingani', match: 'purple', sb: [[989, 'PURPLE']] },
+  { id: 'brown', gloss: 'BROWN', en: 'brown', hi: 'bhoora', match: 'brown', sb: [[53, 'BROWN']] },
+  { id: 'gray', gloss: 'GRAY', en: 'grey', hi: 'sleti / grey', match: 'gray', sb: [[1857, 'GRAY']] },
+
+  // Daily life
+  { id: 'home', gloss: 'HOME', en: 'home', hi: 'ghar', match: 'home', sb: [[152, 'HOME']] },
+  { id: 'house', gloss: 'HOUSE', en: 'house', hi: 'makaan', match: 'house', sb: [[486, 'HOUSE']] },
+  { id: 'work', gloss: 'WORK', en: 'work, job', hi: 'kaam / naukri', match: 'work', sb: [[1450, 'WORK']] },
+  { id: 'school', gloss: 'SCHOOL', en: 'school', hi: 'school / vidyalaya', match: 'school', sb: [[247, 'SCHOOL']] },
+  { id: 'sleep', gloss: 'SLEEP', en: 'sleep', hi: 'sona (neend)', match: 'sleep', sb: [[709, 'SLEEPo'], [3449, 'SLEEPb']] },
+  { id: 'go', gloss: 'GO', en: 'go', hi: 'jaana', match: 'go', sb: [[469, 'GOix']] },
+  { id: 'come', gloss: 'COME', en: 'come', hi: 'aana', match: 'come', sb: [[434, 'COMEstr']] },
+  { id: 'help', gloss: 'HELP', en: 'help', hi: 'madad', match: 'help', sb: [[483, 'HELPstr'], [2219, 'HELPb']] },
 ];
+
 
 // The ASL manual alphabet: one Signbank entry per letter (LETTER-A … LETTER-Z).
 const LETTER_IDS = {

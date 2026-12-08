@@ -14,6 +14,7 @@
 //
 // Writes src/packs/asl/verified.js and public/media/asl/ATTRIBUTION.md.
 // Exits 1 if anything failed.   npm run verify:asl
+//   --links-only   keep the entry results already in verified.js, re-check links only
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -84,18 +85,44 @@ async function checkEntry(id, { gloss, match }) {
   return { ok: true, gloss: row.gloss, video: row.video, bytes: buf.length, sha256: createHash('sha256').update(buf).digest('hex') };
 }
 
-async function checkLink(url) {
-  const res = await retry(() => fetch(url, { headers: { 'User-Agent': UA }, redirect: 'follow' }));
-  await res.arrayBuffer().catch(() => {});
-  return res.ok ? { ok: true } : { ok: false, why: `HTTP ${res.status}` };
+// Wikipedia rate-limits scripts that fetch article pages; its REST API is the
+// supported way for programs to ask whether an article exists.
+function checkUrl(url) {
+  const m = url.match(/^https:\/\/en\.wikipedia\.org\/wiki\/([^#?]+)$/);
+  return m ? { url: `https://en.wikipedia.org/api/rest_v1/page/summary/${m[1]}`, ua: 'link-checker/1.0 (personal, low volume)' } : { url, ua: UA };
+}
+
+async function checkLink(link) {
+  const { url, ua } = checkUrl(link);
+  // Busy sites (e.g. Wikipedia) may answer 429/503: wait as asked, then try again.
+  for (let attempt = 1; ; attempt++) {
+    const res = await retry(() => fetch(url, { headers: { 'User-Agent': ua }, redirect: 'follow' }));
+    await res.arrayBuffer().catch(() => {});
+    if (res.ok) return { ok: true };
+    if (![429, 503].includes(res.status) || attempt >= 4) return { ok: false, why: `HTTP ${res.status}` };
+    const wait = Number(res.headers.get('retry-after')) || 5 * attempt;
+    await sleep(Math.min(wait, 60) * 1000);
+  }
 }
 
 mkdirSync(MEDIA_DIR, { recursive: true });
+const LINKS_ONLY = process.argv.includes('--links-only');
 const result = { checkedOn: TODAY, entries: {}, links: {} };
 const failures = [];
 
-console.log(`Checking ${entries.size} ASL Signbank entries (one at a time, politely)…`);
+let previous = { entries: {} };
+if (LINKS_ONLY) {
+  previous = (await import(`${OUT.href}?t=${Date.now()}`)).verified;
+  result.checkedOn = previous.checkedOn;
+}
+console.log(LINKS_ONLY ? 'Keeping the entry checks from verified.js…' : `Checking ${entries.size} ASL Signbank entries (one at a time, politely)…`);
 for (const [id, e] of entries) {
+  if (LINKS_ONLY) {
+    const prev = previous.entries[id];
+    if (prev && prev.gloss === e.gloss) result.entries[id] = prev;
+    else failures.push(`entry ${id} ${e.gloss} (${e.usedBy}): not checked yet (run without --links-only)`);
+    continue;
+  }
   let r;
   try {
     r = await checkEntry(id, e);
@@ -121,6 +148,7 @@ for (const url of links) {
   }
   if (r.ok) result.links[url] = { verifiedOn: TODAY };
   else failures.push(`link ${url}: ${r.why}`);
+  await sleep(1000);
 }
 
 const sorted = { ...result, entries: Object.fromEntries(Object.entries(result.entries).sort((a, b) => a[0] - b[0])) };
