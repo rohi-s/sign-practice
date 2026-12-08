@@ -5,7 +5,7 @@ A browser-first, offline, installable (PWA) app for learning a sign language fro
 ## Status
 - 2026-12-07: first chose **ISL** and M1 was built on ISLRTC videos. Same day the user switched: **ASL first, ISL later**. The ISL pack stays in `src/packs/isl/` (tested, not shown); don't build a language switcher until asked.
 - 2026-12-07: **ASL M1 built**: lessons start, culture, greetings, polite, alphabet A–M, alphabet N–Z, introductions, numbers 1–10 (44 signs + 26 letters, 78 ASL Signbank videos verified and shipped), offline videos, letter-by-letter fingerspelling unlock. Not committed yet: waiting for the user's OK on the GitHub repo (name/description/topics, public + MIT code, CC BY-NC-SA videos).
-- 2026-12-08: repo created and pushed (`rohi-s/sign-practice`, public, MIT code). **M2 built**: Mirror round + recordings (not yet committed).
+- 2026-12-08: repo created and pushed (`rohi-s/sign-practice`, public, MIT code). **M2 committed**: Mirror round + recordings. **GitHub Pages** live at https://rohi-s.github.io/sign-practice/ via `.github/workflows/pages.yml` (npm ci → test → build → deploy on every push to main).
 - Next milestones: **M3** MediaPipe hand tracking (framing, steadiness, letter match vs the user's OWN saved samples) · **M4** more ASL topics (numbers 11–100/money/time, family, wh-questions, food/routine, feelings/colours, sentences/negation/space) and **phrases/conversations only from a real source** · **M5** polish, Hinglish everywhere.
 
 ## The user

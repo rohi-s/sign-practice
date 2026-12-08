@@ -2,6 +2,8 @@
 
 A personal, browser-based app for learning **American Sign Language (ASL)** from zero. It has a lesson path with a short, clear video for every sign, and a short daily practice loop with flashcards, a "watch and choose" quiz and a fingerspelling drill. It works offline, installs on your phone, and keeps all your data on your own device.
 
+**Try it: https://rohi-s.github.io/sign-practice/** (on a phone, use the browser's "Install app" or "Add to Home screen"). Add `?demo` to explore with demo data.
+
 <p>
   <img src="docs/screenshots/phone-today.png" width="240" alt="Today screen: practise button, weekly goal, current lesson">
   <img src="docs/screenshots/phone-lesson.png" width="240" alt="Greetings lesson: pick a sign and watch its video at 0.5×">
