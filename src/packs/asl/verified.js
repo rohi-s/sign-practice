@@ -1241,33 +1241,107 @@ export const verified = {
    "verifiedOn": "2026-12-08"
   }
  },
+ "videos": {
+  "r_olGoOYeoo": {
+   "title": "Doctor's Office Phrases",
+   "author": "ASL Connect",
+   "verifiedOn": "2026-12-10"
+  },
+  "KemiAldibrs": {
+   "title": "Relationship Status in ASL",
+   "author": "ASL Connect",
+   "verifiedOn": "2026-12-10"
+  },
+  "ExwLJIWP-xE": {
+   "title": "Birthday Variants",
+   "author": "ASL Connect",
+   "verifiedOn": "2026-12-10"
+  },
+  "7QnUBRlNVs8": {
+   "title": "Signs On The Go!",
+   "author": "ASL Connect",
+   "verifiedOn": "2026-12-10"
+  },
+  "VsV5ScrLdEo": {
+   "title": "Goldilocks and the Three Bears in American Sign Language",
+   "author": "ASLized!",
+   "verifiedOn": "2026-12-10"
+  },
+  "2OOMkmu5R5s": {
+   "title": "The Tortoise and the Hare in American Sign Language",
+   "author": "ASLized!",
+   "verifiedOn": "2026-12-10"
+  },
+  "42nXcSIebPE": {
+   "title": "The Night Before Christmas in American Sign Language",
+   "author": "ASLized!",
+   "verifiedOn": "2026-12-10"
+  },
+  "M6kUSoQmeik": {
+   "title": "ASL Connect: Did You Know... Where ASL Came From",
+   "author": "ASL Connect",
+   "verifiedOn": "2026-12-10"
+  },
+  "Q6rgZS0z-Vk": {
+   "title": "Meet William Stokoe",
+   "author": "ASL Connect",
+   "verifiedOn": "2026-12-10"
+  }
+ },
  "links": {
   "https://nad.org/knowledge-hub/american-sign-language/": {
-   "verifiedOn": "2026-12-08"
+   "verifiedOn": "2026-12-10"
   },
   "https://en.wikipedia.org/wiki/American_Sign_Language": {
-   "verifiedOn": "2026-12-08"
+   "verifiedOn": "2026-12-10"
   },
   "https://en.wikipedia.org/wiki/Deaf_culture": {
-   "verifiedOn": "2026-12-08"
+   "verifiedOn": "2026-12-10"
   },
   "https://en.wikipedia.org/wiki/American_Sign_Language_grammar": {
-   "verifiedOn": "2026-12-08"
+   "verifiedOn": "2026-12-10"
   },
   "https://en.wikipedia.org/wiki/History_of_American_Sign_Language": {
-   "verifiedOn": "2026-12-08"
+   "verifiedOn": "2026-12-10"
   },
   "https://en.wikipedia.org/wiki/Gallaudet_University": {
-   "verifiedOn": "2026-12-08"
+   "verifiedOn": "2026-12-10"
   },
   "https://www.lifeprint.com/": {
-   "verifiedOn": "2026-12-08"
+   "verifiedOn": "2026-12-10"
+  },
+  "https://www.lifeprint.com/asl101/lessons/lessons.htm": {
+   "verifiedOn": "2026-12-10"
+  },
+  "https://www.youtube.com/c/billvicars": {
+   "verifiedOn": "2026-12-10"
+  },
+  "https://www.signlanguage101.com/free-lessons/asl-level-1": {
+   "verifiedOn": "2026-12-10"
+  },
+  "https://www.signlanguage101.com/free-lessons/asl-level-1/common-phrases": {
+   "verifiedOn": "2026-12-10"
+  },
+  "https://www.signlanguage101.com/free-lessons/asl-level-1/everyday-phrases": {
+   "verifiedOn": "2026-12-10"
+  },
+  "https://www.signlanguage101.com/free-lessons/asl-level-1/more-common-phrases": {
+   "verifiedOn": "2026-12-10"
+  },
+  "https://courses.osd.k12.ok.us/": {
+   "verifiedOn": "2026-12-10"
+  },
+  "https://www.youtube.com/channel/UCyAsPO-R0bkIQT_QcKnHZ0g": {
+   "verifiedOn": "2026-12-10"
   },
   "https://aslsignbank.com/": {
-   "verifiedOn": "2026-12-08"
+   "verifiedOn": "2026-12-10"
   },
   "https://aslsignbank.com/about/conditions/": {
-   "verifiedOn": "2026-12-08"
+   "verifiedOn": "2026-12-10"
+  },
+  "https://www.youtube.com/channel/UC0jdsYSKy1VNhKw79mw0RsA": {
+   "verifiedOn": "2026-12-10"
   }
  }
 };

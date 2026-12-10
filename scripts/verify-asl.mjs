@@ -14,12 +14,17 @@
 //
 // Writes src/packs/asl/verified.js and public/media/asl/ATTRIBUTION.md.
 // Exits 1 if anything failed.   npm run verify:asl
-//   --links-only   keep the entry results already in verified.js, re-check links only
+//   --links-only   keep the Signbank entry results already in verified.js; re-check links and YouTube resources
+//
+// YouTube resources: oEmbed answers 200 only if the video exists AND its owner
+// allows embedding; the channel name and exact title must match our data, and
+// videos we describe as Creative Commons must say so on their YouTube page.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { signs, letterSigns } from '../src/packs/asl/signs.js';
 import { lessons, learnMore } from '../src/packs/asl/lessons.js';
+import { resources } from '../src/packs/asl/resources.js';
 import { sources, SIGNBANK_REFERENCE } from '../src/packs/asl/sources.js';
 import { glossRow, sleep, UA } from './signbank.mjs';
 
@@ -38,6 +43,8 @@ for (const s of [...signs, ...letterSigns])
 const links = new Set();
 for (const l of lessons) for (const x of l.extra || []) for (const r of x.links || []) links.add(r.url);
 for (const r of learnMore) links.add(r.url);
+for (const r of resources) if (r.kind === 'link') links.add(r.url);
+const videos = resources.filter((r) => r.kind === 'youtube');
 for (const s of Object.values(sources)) {
   links.add(s.url);
   if (s.terms) links.add(s.terms);
@@ -92,6 +99,21 @@ function checkUrl(url) {
   return m ? { url: `https://en.wikipedia.org/api/rest_v1/page/summary/${m[1]}`, ua: 'link-checker/1.0 (personal, low volume)' } : { url, ua: UA };
 }
 
+async function checkVideo(r) {
+  const watch = `https://www.youtube.com/watch?v=${r.videoId}`;
+  const res = await retry(() => fetch(`https://www.youtube.com/oembed?url=${encodeURIComponent(watch)}&format=json`, { headers: { 'User-Agent': UA } }));
+  if (res.status === 401) return { ok: false, why: 'embedding disabled by the owner' };
+  if (!res.ok) return { ok: false, why: `HTTP ${res.status} (missing or private)` };
+  const j = await res.json();
+  if (j.title !== r.title) return { ok: false, why: `title is "${j.title}", expected "${r.title}"` };
+  if (j.author_name !== r.author) return { ok: false, why: `uploaded by "${j.author_name}", expected "${r.author}"` };
+  if (r.cc) {
+    const page = await (await fetch(watch, { headers: { 'User-Agent': UA, 'Accept-Language': 'en' } })).text();
+    if (!page.includes('Creative Commons Attribution license')) return { ok: false, why: 'no longer marked Creative Commons on YouTube' };
+  }
+  return { ok: true };
+}
+
 async function checkLink(link) {
   const { url, ua } = checkUrl(link);
   // Busy sites (e.g. Wikipedia) may answer 429/503: wait as asked, then try again.
@@ -107,7 +129,7 @@ async function checkLink(link) {
 
 mkdirSync(MEDIA_DIR, { recursive: true });
 const LINKS_ONLY = process.argv.includes('--links-only');
-const result = { checkedOn: TODAY, entries: {}, links: {} };
+const result = { checkedOn: TODAY, entries: {}, videos: {}, links: {} };
 const failures = [];
 
 let previous = { entries: {} };
@@ -138,7 +160,19 @@ for (const [id, e] of entries) {
   }
   await sleep(250);
 }
-console.log(`\nChecking ${links.size} links…`);
+console.log(`\nChecking ${videos.length} YouTube resources…`);
+for (const r of videos) {
+  let v;
+  try {
+    v = await checkVideo(r);
+  } catch (err) {
+    v = { ok: false, why: err.message };
+  }
+  if (v.ok) result.videos[r.videoId] = { title: r.title, author: r.author, verifiedOn: TODAY };
+  else failures.push(`video ${r.id} (${r.videoId}): ${v.why}`);
+  await sleep(500);
+}
+console.log(`Checking ${links.size} links…`);
 for (const url of links) {
   let r;
   try {
@@ -186,4 +220,4 @@ if (failures.length) {
   console.error(`\n${failures.length} problem(s):\n  ${failures.join('\n  ')}`);
   process.exit(1);
 }
-console.log(`All ${entries.size} entries and ${links.size} links OK. Wrote src/packs/asl/verified.js`);
+console.log(`All ${entries.size} entries, ${videos.length} videos and ${links.size} links OK. Wrote src/packs/asl/verified.js`);

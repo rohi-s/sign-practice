@@ -36,4 +36,35 @@ export const sources = {
     license: 'Linked only (its materials may not be used in apps)',
     embedAllowed: false,
   },
+  aslconnect: {
+    // Gallaudet University's ASL Connect. Clips play in YouTube's own embedded player
+    // (YouTube's terms allow embedding when the owner enables it); never copied.
+    name: 'ASL Connect (Gallaudet University)',
+    short: 'ASL Connect, Gallaudet University',
+    url: 'https://www.youtube.com/channel/UCyAsPO-R0bkIQT_QcKnHZ0g',
+    license: 'Standard YouTube licence: embedded with YouTube’s player, never copied',
+    embedAllowed: true,
+  },
+  aslized: {
+    // Deaf-led nonprofit. The videos we use are marked "Creative Commons Attribution
+    // license (reuse allowed)" on YouTube; we still only embed them.
+    name: 'ASLized!',
+    short: 'ASLized! (CC BY)',
+    url: 'https://www.youtube.com/channel/UC0jdsYSKy1VNhKw79mw0RsA',
+    license: 'Creative Commons Attribution (on YouTube): embedded with YouTube’s player',
+    embedAllowed: true,
+  },
+  signlanguage101: {
+    // Their terms reserve all rights: linked only.
+    name: 'Sign Language 101',
+    url: 'https://www.signlanguage101.com/free-lessons/asl-level-1',
+    license: 'Linked only (all rights reserved)',
+    embedAllowed: false,
+  },
+  osd: {
+    name: 'Oklahoma School for the Deaf',
+    url: 'https://courses.osd.k12.ok.us/',
+    license: 'Linked only',
+    embedAllowed: false,
+  },
 };

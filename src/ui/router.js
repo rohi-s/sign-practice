@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-// Hash routes: #/, #/path, #/lesson/<id>, #/practice[/<focus>], #/signs, #/sign/<id>, #/progress, #/settings, #/recordings[/<signId>]
+// Hash routes: #/, #/path, #/lesson/<id>, #/practice[/<focus>], #/signs, #/sign/<id>, #/progress, #/settings, #/recordings[/<signId>], #/library
 function parse() {
   const parts = (window.location.hash || '#/').replace(/^#\/?/, '').split('/').filter(Boolean);
   return { name: parts[0] || 'today', arg: parts[1] ? decodeURIComponent(parts[1]) : null };

@@ -7,7 +7,7 @@
 
 export const PREFIX = 'sl.';
 export const SCHEMA_VERSION = 1;
-export const KEYS = ['settings', 'cards', 'sessions', 'fingerspell', 'quizLog', 'selfChecks', 'lessonState', 'mirrorLog'];
+export const KEYS = ['settings', 'cards', 'sessions', 'fingerspell', 'quizLog', 'selfChecks', 'lessonState', 'mirrorLog', 'library'];
 
 export const DEFAULTS = Object.freeze({
   settings: { language: 'asl', theme: 'system', roundSeconds: 120, sessionRounds: 5, weeklyTarget: 5, hinglish: false, mirrorView: true },
@@ -18,6 +18,7 @@ export const DEFAULTS = Object.freeze({
   selfChecks: {},
   lessonState: { current: null, started: [], done: [] },
   mirrorLog: [],
+  library: [],
 });
 
 export function memoryAdapter(initial = {}) {

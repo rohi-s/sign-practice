@@ -211,6 +211,26 @@ try {
   await expectText(page, 'All recordings (1)');
   log('Your recordings: the clip plays beside the sign video');
 
+  step = 'library';
+  await go(page, '#/library');
+  await expectText(page, 'Phrases in use');
+  await expectText(page, 'Lifeprint ASL University: all lessons');
+  await page.type('.add-form input[type=url]', 'https://youtu.be/KemiAldibrs');
+  await page.select('.add-form select', 'family');
+  await page.type('.add-form input[type=text]', 'compare with my family signs');
+  await click(page, 'Save to my library');
+  await expectText(page, 'Saved: Relationship Status in ASL', 10000);
+  const lib = await page.evaluate(() => JSON.parse(localStorage.getItem('sl.asl.library') || '[]'));
+  if (lib.length !== 1 || lib[0].videoId !== 'KemiAldibrs' || lib[0].author !== 'ASL Connect' || lib[0].lesson !== 'family') throw new Error(`library item wrong: ${JSON.stringify(lib)}`);
+  log('Saving a YouTube link fills in its title and channel; kept on this device only');
+  await go(page, '#/lesson/family');
+  await expectText(page, 'More to watch');
+  await expectText(page, 'compare with my family signs');
+  await expectText(page, 'Goldilocks and the Three Bears');
+  await click(page, 'Play');
+  await page.waitForSelector('iframe[src*="youtube-nocookie.com/embed/"]', { timeout: 20000 });
+  log('Lesson page shows curated and saved resources; a clip plays in YouTube’s own player');
+
   step = 'watch and choose (demo data)';
   const demo = await newPage();
   await go(demo, '#/practice/watchChoose', '?demo');
@@ -229,11 +249,11 @@ try {
   log('Demo mode never touches saved progress');
 
   step = 'pages render';
-  for (const [hash, needle] of [['#/path', 'Deaf history and community'], ['#/lesson/numbers-11-20', 'Numbers 11–20'], ['#/sign/thursday', 'Version 3'], ['#/signs', 'thank you'], ['#/sign/deaf', 'Version 3'], ['#/progress', 'Weekly goal'], ['#/settings', 'Sources and credits'], ['#/recordings', 'Your recordings']]) {
+  for (const [hash, needle] of [['#/path', 'Deaf history and community'], ['#/lesson/numbers-11-20', 'Numbers 11–20'], ['#/sign/thursday', 'Version 3'], ['#/signs', 'thank you'], ['#/sign/deaf', 'Version 3'], ['#/progress', 'Weekly goal'], ['#/settings', 'Sources and credits'], ['#/recordings', 'Your recordings'], ['#/library', 'Free full courses']]) {
     await go(demo, hash, '?demo');
     await expectText(demo, needle);
   }
-  log('Path, Signs, Sign, Progress, Settings and Recordings render');
+  log('Path, Signs, Sign, Progress, Settings, Recordings and Library render');
 
   step = 'service worker';
   await go(page, '#/');
@@ -277,6 +297,7 @@ try {
     await shoot(phone, 'phone-lesson', '#/lesson/greetings');
     await shoot(phone, 'phone-quiz', '#/practice/watchChoose', (p) => click(p, 'Start'));
     await shoot(phone, 'phone-spell-dark', '#/practice/fingerspell', (p) => click(p, 'Start'));
+    await shoot(phone, 'phone-library', '#/library', (p) => p.evaluate(() => (document.documentElement.dataset.theme = 'light')).then(() => p.evaluate(() => document.querySelectorAll('.card')[2]?.scrollIntoView())));
     await shoot(phone, 'phone-mirror-dark', '#/practice/mirror', (p) => click(p, 'Start'));
     const wide = await newPage(1280, 800);
     await shoot(wide, 'desktop-today', '#/');

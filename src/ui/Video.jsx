@@ -44,7 +44,7 @@ function Credit({ refData, hidden }) {
   const label = refData.title || refData.gloss;
   return (
     <figcaption className="video-credit">
-      Video: {sourceName(refData)}
+      Video: {refData.credit || sourceName(refData)}
       {!hidden && label ? <> · “{label}”</> : null}
       {!hidden && (
         <>

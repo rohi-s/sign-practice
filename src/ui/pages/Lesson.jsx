@@ -6,6 +6,8 @@ import { WhyCard, ReadyList, PageHead, useProgressSnapshot } from '../parts.jsx'
 import { lessonStatus, STATUS_LABEL } from '../lessonStatus.js';
 import { isKnown } from '../../core/srs.js';
 import { cardIdsFor } from '../../core/session.js';
+import { forLesson } from '../../core/library.js';
+import { Resource } from '../Resource.jsx';
 
 const PRACTICE_LABEL = { learnNew: 'learn new signs', review: 'flashcards', watchChoose: 'watch and choose', fingerspell: 'fingerspelling drill', mirror: 'mirror' };
 
@@ -136,6 +138,8 @@ export default function Lesson({ id }) {
         </div>
       </section>
 
+      <MoreToWatch lessonId={lesson.id} mine={state.library || []} />
+
       <ReadyList lesson={lesson} />
 
       {(lesson.extra?.length > 0 || lesson.extraWatch?.length > 0) && (
@@ -174,5 +178,27 @@ export default function Lesson({ id }) {
         </section>
       )}
     </div>
+  );
+}
+
+/** Curated resources for this lesson, plus what you saved for it in your library. */
+function MoreToWatch({ lessonId, mine }) {
+  const items = [...forLesson(pack.resources || [], lessonId), ...forLesson(mine, lessonId)];
+  return (
+    <section className="card">
+      <h2>More to watch</h2>
+      {items.length > 0 ? (
+        <ul className="resources">
+          {items.map((r) => (
+            <Resource key={r.id} item={r} mine={mine.includes(r)} />
+          ))}
+        </ul>
+      ) : (
+        <p className="fine">Nothing extra for this lesson yet.</p>
+      )}
+      <p className="fine">
+        Found something good? Save it in the <a href="#/library">Library</a> and pick this lesson: it will show up here.
+      </p>
+    </section>
   );
 }

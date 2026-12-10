@@ -122,6 +122,14 @@ export function validatePack(pack) {
       if (c.type === 'selfCheck' && (!c.id || !c.text)) errors.push(`${where}: selfCheck needs id and text`);
     }
   }
+  (pack.resources || []).forEach((r, i) => {
+    const where = `resource ${r.id ?? i}`;
+    if (!r.id || !r.title) errors.push(`${where}: id and title are required`);
+    if (pack.resourceGroups && !pack.resourceGroups[r.group]) errors.push(`${where}: unknown group "${r.group}"`);
+    if (!['youtube', 'link'].includes(r.kind)) errors.push(`${where}: kind must be youtube or link`);
+    checkRefs([r.ref].filter(Boolean), where, sources, errors);
+    for (const id of r.lessons || []) if (!lessonIds.has(id)) errors.push(`${where}: unknown lesson "${id}"`);
+  });
   return errors;
 }
 
@@ -139,6 +147,7 @@ export function collectUrls(pack) {
     for (const w of [...(l.watch || []), ...(l.extraWatch || [])]) if (w.ref) add(w.ref.url, `lesson ${l.id}`);
     for (const x of l.extra || []) for (const r of x.links || []) add(r.url, `lesson ${l.id} extra`);
   }
+  for (const r of pack.resources || []) add(r.url, `resource ${r.id}`);
   return [...out].map(([url, usedBy]) => ({ url, usedBy }));
 }
 

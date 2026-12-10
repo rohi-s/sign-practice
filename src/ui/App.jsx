@@ -10,11 +10,13 @@ import Progress from './pages/Progress.jsx';
 import Settings from './pages/Settings.jsx';
 import Practice from './pages/Practice.jsx';
 import Recordings from './pages/Recordings.jsx';
+import Library from './pages/Library.jsx';
 
 const NAV = [
   ['today', '#/', 'Today', Icon.today],
   ['path', '#/path', 'Path', Icon.path],
   ['signs', '#/signs', 'Signs', Icon.signs],
+  ['library', '#/library', 'Library', Icon.library],
   ['progress', '#/progress', 'Progress', Icon.progress],
   ['settings', '#/settings', 'Settings', Icon.settings],
 ];
@@ -47,6 +49,7 @@ export default function App() {
     case 'sign': page = <SignPage key={arg} id={arg} />; break;
     case 'progress': page = <Progress />; break;
     case 'settings': page = <Settings />; break;
+    case 'library': page = <Library />; break;
     case 'recordings': page = <Recordings key={arg || 'all'} signId={arg} />; break;
     case 'practice': page = <Practice key={arg || 'loop'} forced={arg} />; break;
     default: page = <Today />;

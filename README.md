@@ -26,12 +26,17 @@ A personal, browser-based app for learning **American Sign Language (ASL)** from
   - **Mirror**: copy each sign beside its video, in a real mirror or on your own camera (shown mirrored), then rate yourself honestly: the app never pretends to judge your signing. Signs you rate "not yet" come back more often.
   - **Fingerspelling**: the app paces the letters and you spell along. It only uses words made of letters you have learned. Two clean words in a row make it faster, the letters you trip on come up more often, and each letter's video is one tap away.
 - **Your recordings**: in a Mirror round you can record a 5-second clip of yourself. Clips stay on your device (never uploaded), and for each sign the app plays your first try beside your latest, next to the reference video, so you can see your progress.
+- **Library**: more to learn from, in one place, by topic and on each lesson page:
+  - short phrase clips from Gallaudet University's ASL Connect and stories told in ASL by ASLized! (a Deaf-led nonprofit), played with YouTube's own player and checked like everything else (the video exists, can be embedded, comes from the right channel and has the expected title);
+  - free full courses that open on their own sites: Lifeprint (Dr. Bill Vicars), Sign Language 101, Oklahoma School for the Deaf. Some of these don't allow use inside apps, so they are only linked;
+  - **My library**: save any video or page you find. It stays on your device (and in your backup file), never in this public code, and shows up on the lesson you pick.
 - **Progress**: a weekly goal (5 of 7 days by default, so rest days don't break anything), practice time, signs known, fingerspelling speed, and each lesson's checklist.
 - **A dictionary** of every sign in the app, with all its published versions.
 - **Light and dark themes**, a phone-first layout, and an installable PWA that **works fully offline**, videos included (Settings → Save all videos for offline).
 
 <p>
   <img src="docs/screenshots/phone-quiz.png" width="240" alt="Watch and choose: what does this sign mean?">
+  <img src="docs/screenshots/phone-library.png" width="240" alt="Library: free full courses and phrase clips, by topic">
   <img src="docs/screenshots/phone-mirror-dark.png" width="240" alt="Mirror round: the sign's video, with your camera (or a real mirror) beside it">
   <img src="docs/screenshots/desktop-path-dark.png" width="49%" alt="Lesson path (dark theme)">
 </p>

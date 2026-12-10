@@ -7,6 +7,7 @@ import { sources } from './sources.js';
 import { signs as rawSigns, letterSigns } from './signs.js';
 import { lessons as rawLessons, fingerspellWords, comingNext, learnMore } from './lessons.js';
 import { verified } from './verified.js';
+import { resources as rawResources, GROUPS } from './resources.js';
 
 export const entryUrl = (glossId) => `https://aslsignbank.com/dictionary/gloss/${glossId}.html`;
 // ?v= is the start of the video's checksum, so an updated video is never served from an old cache.
@@ -46,6 +47,17 @@ const lessons = rawLessons.map((l) => ({
   extra: (l.extra || []).map((x) => ({ ...x, links: (x.links || []).map(linkRef) })),
 }));
 
+const ytWatch = (id) => `https://www.youtube.com/watch?v=${id}`;
+const resources = rawResources.map((r) => {
+  const url = r.kind === 'youtube' ? ytWatch(r.videoId) : r.url;
+  const verifiedOn = r.kind === 'youtube' ? verified.videos?.[r.videoId]?.verifiedOn : verified.links[r.url]?.verifiedOn;
+  return {
+    ...r,
+    url,
+    ref: { source: r.source, url, title: r.title, verifiedOn, ...(r.kind === 'youtube' ? { videoId: r.videoId, embed: true } : {}) },
+  };
+});
+
 const letters = Object.fromEntries(letterSigns.map((s) => [s.letter, { signId: s.id, refs: s.sb.map(sbRef) }]));
 
 export const asl = {
@@ -60,6 +72,8 @@ export const asl = {
   lessons,
   comingNext,
   learnMore: learnMore.map(linkRef),
+  resources,
+  resourceGroups: GROUPS,
   checkedOn: verified.checkedOn,
   // Pack-specific app text. Rich text: strings, { b } for bold, { a, href } for links.
   ui: {
