@@ -11,10 +11,18 @@ export const UA = 'Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Fire
 
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-export async function getText(url) {
-  const res = await fetch(url, { headers: { 'User-Agent': UA } });
-  if (!res.ok) throw new Error(`${res.status} ${url}`);
-  return res.text();
+export async function getText(url, tries = 3) {
+  for (let i = 1; ; i++) {
+    try {
+      const res = await fetch(url, { headers: { 'User-Agent': UA } });
+      if (!res.ok) throw Object.assign(new Error(`${res.status} ${url}`), { status: res.status });
+      return await res.text();
+    } catch (e) {
+      // Retry dropped connections and server hiccups, politely; a 404 is final.
+      if (i >= tries || (e.status && e.status < 500 && e.status !== 429)) throw e;
+      await sleep(2000 * i);
+    }
+  }
 }
 
 const decode = (s) => s.replace(/&#x27;/g, "'").replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
